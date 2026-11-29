@@ -1,6 +1,6 @@
 ---
 name: interview-research
-description: Research company-associated interview questions, tasks and topics, or generate a complete Cowork research prompt using /ir cowork with configurable time limits.
+description: Research company-associated interview questions, tasks and topics, or generate a complete Cowork research prompt using /ir agent with configurable time limits.
 ---
 
 # Interview Research
@@ -9,17 +9,17 @@ description: Research company-associated interview questions, tasks and topics, 
 
 Recognize `/ir <company> | <position> | <preferred location>` as an agent-level alias, not a registered CLI or application command. The company and exact position are required; location defaults to Bulgaria when omitted. An optional vacancy URL can be supplied separately. Preserve the role title verbatim, including parenthesized seniority, business unit and team (for example, `(Senior) Java Developer (flexhub)`).
 
-## Cowork prompt generation mode
+## Agent prompt generation mode
 
-Recognize `/ir cowork <company> | <position> | <location> | <minMinutes> | <maxMinutes>` before matching ordinary /ir. Generate a complete standalone English prompt for Cowork; do not execute research or modify repositories in this mode. Company and position are required. Omitted or empty location defaults to Bulgaria; omitted or empty minMinutes defaults to 5; omitted or empty maxMinutes defaults to 10. Accept positive integer minutes only, with minMinutes <= maxMinutes; ask for correction if invalid. Preserve empty positional fields and accept an optional vacancy URL separately.
+Recognize `/ir agent <company> | <position> | <location> | <minMinutes> | <maxMinutes>` before matching ordinary /ir. Generate a complete standalone English prompt for an autonomous research agent (such as Cowork); do not execute research or modify repositories in this mode. Company and position are required. Omitted or empty location defaults to Bulgaria; omitted or empty minMinutes defaults to 5; omitted or empty maxMinutes defaults to 10. Accept positive integer minutes only, with minMinutes <= maxMinutes; ask for correction if invalid. Preserve empty positional fields and accept an optional vacancy URL separately.
 
-The generated prompt must include the exact invocation and target, this skill URL (https://github.com/Iretha/flashcards-web/blob/main/skills/interview-research/SKILL.md), and fully expand all research rules below rather than merely linking to them. Include inclusive source admission, topic collection, geographic and language expansion, iterative search, provenance, deduplication, completion gate, audit and six-file ZIP deliverables. Instruct Cowork to start autonomously and not modify GitHub.
+The generated prompt must include the exact invocation and target, this skill URL (https://github.com/Iretha/flashcards-web/blob/main/skills/interview-research/SKILL.md), and fully expand all research rules below rather than merely linking to them. Include inclusive source admission, topic collection, geographic and language expansion, iterative search, provenance, deduplication, completion gate, audit and six-file ZIP deliverables. Instruct the agent to start autonomously and not modify GitHub.
 
 Set minimum active research duration to minMinutes and maximum total execution duration to maxMinutes, including audit and packaging. Reserve time for final validation and packaging; stop new discovery early enough to finish within the maximum. Do not wait artificially or exceed the maximum to meet the minimum. If productive leads run out or platform limits intervene, finish honestly and report the reason. Time targets are instructions, not guaranteed platform timers. Report actual elapsed time only if reliably measurable. Use distinct query and iteration counts as flexible depth indicators, not hard quotas that conflict with the time budget; for a 20–45 minute investigation aim for at least 40 distinct queries and five iterations where feasible. Search in relevant local languages as well as English (for Commerzbank: Bulgarian, German, Polish, and Czech when relevant). Log actual queries, inspected sources and iterations.
 
 Examples:
-- `/ir cowork Commerzbank | (Senior) Java Developer (flexhub) | Bulgaria` → 5–10 minutes.
-- `/ir cowork Commerzbank | (Senior) Java Developer (flexhub) | Bulgaria | 20 | 45` → 20–45 minutes.
+- `/ir agent Commerzbank | (Senior) Java Developer (flexhub) | Bulgaria` → 5–10 minutes.
+- `/ir agent Commerzbank | (Senior) Java Developer (flexhub) | Bulgaria | 20 | 45` → 20–45 minutes.
 
 ## Purpose and boundaries
 
