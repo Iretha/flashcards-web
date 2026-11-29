@@ -808,6 +808,62 @@ it('migrates mixed and Bulgarian originals without guessing English, deleting tr
 });
 
 
+it('deletes a studied card as collaborator but denies shared viewers and revoked collaborators', async () => {
+  const owner = new Browser(), editor = new Browser(), viewer = new Browser();
+  await owner.login('study-delete-owner'); await editor.login('study-delete-editor'); await viewer.login('study-delete-viewer');
+  const { id: deck } = await owner.ok<{ id: string }>('deck', { title: 'Study deletion', visibility: 'SHARED', primaryLanguage: 'en', supportedLanguages: ['en', 'bg'] });
+  await owner.ok('card', { deck, method: 'save', translations: { en: { question: 'Delete me?', answer: 'Yes' }, bg: { question: 'Изтрий ме?', answer: 'Да' } } });
+  const [card] = await owner.cards(deck);
+  const collaborators = await owner.ok<{ id: string }[]>('collaborators', { deck, method: 'add', username: 'study-delete-editor' });
+  for (const browser of [owner, editor, viewer]) await browser.ok('study/start', { decks: [deck], settings: defaults, version: 0 });
+  expect((await viewer.home()).decks.find(item => item.id === deck)?.permissions.canEdit).toBe(false);
+  expect((await viewer.request('card', { deck, id: card.id, method: 'delete' })).response.status).toBe(404);
+  await owner.ok('collaborators', { deck, method: 'remove', userId: collaborators[0].id });
+  expect((await editor.request('card', { deck, id: card.id, method: 'delete' })).response.status).toBe(404);
+  expect(await owner.cards(deck)).toHaveLength(1);
+  await owner.ok('collaborators', { deck, method: 'add', username: 'study-delete-editor' });
+  await editor.ok('card', { deck, id: card.id, method: 'delete' });
+  expect(await owner.cards(deck)).toHaveLength(0);
+  for (const browser of [owner, editor, viewer]) expect((await browser.study()).status).toBe('COMPLETE');
+});
+
+it('continues all affected sessions after deletion, preserving history, repeat and progress without skipping replacement questions', async () => {
+  const owner = new Browser(), viewer = new Browser();
+  await owner.login('delete-continue-owner'); await viewer.login('delete-continue-viewer');
+  const { id: deck } = await owner.ok<{ id: string }>('deck', { title: 'Continuous study', visibility: 'SHARED', primaryLanguage: 'en', supportedLanguages: ['en'] });
+  for (const question of ['First?', 'Second?', 'Third?']) await owner.ok('card', { deck, method: 'save', question, answer: 'Answer' });
+  const [first, second, third] = await owner.cards(deck);
+  let session = await owner.ok<Session>('study/start', { decks: [deck], settings: defaults, version: 0 });
+  const sessionId = session.id;
+  const stale = await viewer.ok<Session>('study/start', { decks: [deck], settings: defaults, version: 0 });
+  session = await owner.action(session, 'next');
+  session = await owner.action(session, 'repeat');
+  session = await owner.action(session, 'show');
+  session = await owner.action(session, 'previous');
+  await owner.ok('card', { deck, id: first.id, method: 'delete' });
+  session = await owner.study();
+  expect(session).toMatchObject({ id: sessionId, status: 'ACTIVE', card: { id: second.id }, repeat: true, revealed: true, hasPrevious: false, remaining: 2 });
+  const navigation = { id: stale.id, version: stale.version, action: 'next' };
+  const replaced = await viewer.request<Session>('study/action', navigation);
+  expect(replaced.response.status).toBe(200);
+  expect(replaced.data.card?.id).toBe(second.id);
+  // Reconciliation consumes no replacement question; replaying the old version fails.
+  expect((await viewer.request('study/action', navigation)).response.status).toBe(409);
+  const refreshed = await viewer.study();
+  expect(refreshed).toMatchObject({ id: stale.id, status: 'ACTIVE', card: { id: second.id }, hasPrevious: false });
+  // Competing reads must present the next pending question only once per user.
+  const otherTab = new Browser(); otherTab.cookie = owner.cookie;
+  const beforeCount = (await owner.cards(deck)).find(card => card.id === third.id)!.times_shown;
+  await owner.ok('card', { deck, id: second.id, method: 'delete' });
+  const results = await Promise.all([owner.study(), otherTab.study()]);
+  for (const result of results) expect(result).toMatchObject({ id: sessionId, status: 'ACTIVE', card: { id: third.id }, repeat: false, hasPrevious: false, remaining: 1 });
+  expect((await owner.cards(deck))[0].times_shown).toBe(beforeCount + 1);
+  expect(await otherTab.study()).toEqual(results[0]);
+  await owner.ok('card', { deck, id: third.id, method: 'delete' });
+  expect(await owner.study()).toMatchObject({ id: sessionId, status: 'COMPLETE', card: null });
+  expect(await db.prepare('SELECT count(*) n FROM card_search WHERE card_id IN (?, ?, ?)').bind(first.id, second.id, third.id).first<number>('n')).toBe(0);
+});
+
 it('enforces collaborator permissions through browser and scoped API tokens without resetting progress', async () => {
   const owner = new Browser(), editor = new Browser(), outsider = new Browser();
   await owner.login('collab-owner'); await editor.login('collab-editor'); await outsider.login('collab-other');

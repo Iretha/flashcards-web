@@ -20,6 +20,17 @@ pass; session Repeat remains distinct.
 
 ## Fully Live reconciliation
 
+The study toolbar starts with a red delete-question icon and a vertical separator.
+It is visible only to the current card's owner and collaborators. A native
+confirmation precedes deletion of the full card, including every translation.
+Cancel makes no change; pending requests disable the button. The existing card
+endpoint checks current editor authorization at mutation time. On success the
+client refreshes Home/session in place, retaining fullscreen. The existing live
+projection handles the next accessible question or normal completion, preserving
+session identity, filters, sorting, Repeat and surviving progress. Deleted history
+entries remain inaccessible under the existing navigation rules. No new migration
+or session reconciliation mechanism is required for this branch.
+
 0. COMPLETE resolves access for historical display only; no queue admission/reopening.
 1. ACTIVE queries accessible scope IDs/classifications; validate selected deck access.
 2. Detect additions/deletions/changed classification from current reads/revisions.

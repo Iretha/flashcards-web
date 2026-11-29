@@ -455,6 +455,20 @@ export default function App() {
           <div className="between">
             <span>{session.remaining} remaining {session.historical && '· History'}</span>
             <div className="study-toolbar" role="group" aria-label="Study controls">
+              {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit && <>
+                <button type="button" className="danger study-delete" aria-label="Delete question" disabled={busy} onClick={() => {
+                  if (!window.confirm('Permanently delete this question and all its translations from the deck? This cannot be undone.')) return;
+                  void run(async () => {
+                    await api('card', { deck: activeCard.deck_id, id: activeCard.id, method: 'delete' });
+                    await reload();
+                    setNow(Date.now());
+                  });
+                }}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>
+                  <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Delete question</span>
+                </button>
+                <span className="toolbar-separator" aria-hidden="true" />
+              </>}
           <div className="answer-size-sidebar" role="group" aria-label={sizeLabels.group}>
             {[
               { text: 'A−', label: sizeLabels.decrease, disabled: answerSize === minAnswerSize,
