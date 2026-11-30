@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-03 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-04 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -49,6 +49,9 @@ Prev                                       Next
 ## Stage 2 — Filters and progress
 
 - [ ] **UX-04** — Make collapsed Filters and sorting control compact, with icon, applied count and expansion indicator.
+  - Implementation: `69b1af7a71450cde4c73cf40bca8084271a2e841`, `ea6d49cb15001e951d17e69373a3a0c716d18632`.
+  - Source readback confirms content-width summary with max-width constraint, decorative filter icon, rotating chevron, preserved native details/summary interaction and localized applied count. Filter settings and handlers unchanged.
+  - Pending build, browser and visual acceptance checks.
 - [ ] **UX-05** — Expand filter settings to full available width; preserve all filters, sorting, Apply, Cancel and Clear All.
 - [ ] **UX-06** — Place Remaining badge beside filters; both counts stay visible and retain existing update semantics.
 
