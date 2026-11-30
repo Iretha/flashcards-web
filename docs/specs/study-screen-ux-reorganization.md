@@ -157,3 +157,7 @@ Owner approved lighter decorative borders (#e5e5e5), near-white controls (#f7f7f
 ## Airy violet state accent
 
 Owner approved the reference-inspired neutral Airy palette with violet #8064c7 reserved for checkbox, toggle, progress and keyboard/remote focus states. Logo, primary buttons and panels remain neutral; raised surfaces #f7f7f7, controls #f5f5f5, active button fill #e3e3e3. Dark mode unchanged. Browser/TV acceptance pending.
+
+## Dark violet refinement
+
+Owner approved retaining navy background #101321, surface #181d30, raised surface #202741 and controls #252e48. Active buttons use #414963 with light text; headings 600 and controls/labels 500. Violet #b09ae8 is reserved for checkbox, toggle, progress and focus states; neutral logo/accent #bcc6df. Dark hover and inline-code colors harmonized with palette. Approved light theme unchanged. Browser/TV and accessibility acceptance pending.
