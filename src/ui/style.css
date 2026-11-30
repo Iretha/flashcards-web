@@ -252,9 +252,13 @@ progress { display: block; width: 100%; accent-color: var(--accent); }
 .study-toolbar {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: .5rem;
-  padding: .4rem;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: .35rem;
+  padding: .3rem;
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: var(--surface);
@@ -271,7 +275,7 @@ progress { display: block; width: 100%; accent-color: var(--accent); }
 .study-toolbar .study-sidebar-tooltip { top: calc(100% + 10px); left: 50%; right: auto; transform: translateX(-50%); z-index: 20; }
 .study-toolbar button:hover > .study-sidebar-tooltip,
 .study-toolbar button:focus-visible > .study-sidebar-tooltip { visibility: visible; }
-.study-toolbar .language-controls { gap: .5rem; }
+.study-toolbar .language-controls { gap: .35rem; margin: 0; }
 .study-toolbar .language-controls > * { margin: 0; }
 .answer-size-sidebar button {
   position: relative;
