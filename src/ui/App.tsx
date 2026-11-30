@@ -527,6 +527,7 @@ export default function App() {
             </label>
           </div>
           </div>
+          <hr className="study-context-divider" aria-hidden="true" style={{ border: 0, borderTop: '1px solid var(--border)', margin: '.5rem 0', width: '100%' }} />
           <div className="study-card-content" style={{ display: 'contents' }}>
           {!selectedLanguage.translation && <p role="alert">Primary language content is missing or incomplete. Edit this card before studying.</p>}
           <div className="study-question-row">
