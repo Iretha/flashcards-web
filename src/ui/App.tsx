@@ -516,10 +516,8 @@ export default function App() {
             setSession(await api<Session>('study'));
             setNow(Date.now());
           })}>Reload session</button>}
-          <div className="study-deck-row">
-            <div style={{ minWidth: 0 }}>
-              <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>
-            </div>
+          <div className="study-deck-row" style={{ justifyContent: session.applied ? 'flex-end' : 'space-between' }}>
+            {!session.applied && <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>}
             <label className="answer-toggle">
               <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
               <span className="answer-toggle-track" aria-hidden="true" />
