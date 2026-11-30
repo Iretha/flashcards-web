@@ -38,32 +38,32 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --text-primary: #202a3b;
-  --background: #f3f5f8;
-  --surface: #fafbfd;
-  --line: #8895aa;
-  --accent: #376529;
-  --muted: #526078;
-  --surface-raised: #e9eef5;
-  --control: #e2e8f1;
+  --text-primary: #252525;
+  --background: #ededed;
+  --surface: #f8f8f8;
+  --line: #858585;
+  --accent: #404040;
+  --muted: #666666;
+  --surface-raised: #ebebeb;
+  --control: #e6e6e6;
   --accent-text: #ffffff;
   --danger: #a32335;
-  --focus: #8a5700;
+  --focus: #555555;
   --error-text: #922539;
   --error-background: #fbe8ec;
-  --toggle: #66748a;
-  --toggle-border: #66748a;
+  --toggle: #777777;
+  --toggle-border: #777777;
   --toggle-thumb: #ffffff;
   --toggle-active-thumb: #ffffff;
-  --code-background: #edf1f7;
-  --inline-code: #305823;
-  --code-text: #253348;
-  --syntax-comment: #56647b;
+  --code-background: #eeeeee;
+  --inline-code: #404040;
+  --code-text: #303030;
+  --syntax-comment: #666666;
   --syntax-keyword: #7436a0;
   --syntax-function: #1c5c91;
   --syntax-number: #974619;
   --syntax-tag: #a02d51;
-  --surface-hover: #d6dfeb;
+  --surface-hover: #d9d9d9;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -642,9 +642,9 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 .study-card-toggles > .answer-toggle { align-self: center; }
 
 /* Light study surfaces: soften decorative borders, retain control focus. */
-:root[data-theme="light"] .study.panel:focus { outline-color: #dce2eb; }
-:root[data-theme="light"] .study .answer-panel > summary { border-color: #b5c0d0; }
-:root[data-theme="light"] .study .card-sources > summary { border-color: #cdd5e0; color: #606c80; }
+:root[data-theme="light"] .study.panel:focus { outline-color: #dcdcdc; }
+:root[data-theme="light"] .study .answer-panel > summary { border-color: #b8b8b8; }
+:root[data-theme="light"] .study .card-sources > summary { border-color: #d4d4d4; color: var(--muted); }
 
 /* Dark study surfaces: match the light-mode visual hierarchy. */
 :root:not([data-theme="light"]) .study.panel:focus { outline-color: #343e56; }
