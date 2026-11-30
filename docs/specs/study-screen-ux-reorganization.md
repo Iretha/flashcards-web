@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-08 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-09 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -72,6 +72,9 @@ Prev                                       Next
   - Source readback confirms shared card actions row, Delete permission guard scoped to button only, unchanged Repeat control and handler, right alignment even without Delete, and preserved standalone Remaining fallback. Empty deck row removed for classified sessions.
   - Pending build, browser and visual acceptance checks.
 - [ ] **UX-09** — Keep general toolbar right-aligned and compact: font size, language, Refresh, Timer, Fullscreen and Pause/Exit.
+  - Implementation: `c6c36338f0148f399a4c128a3fbdd75b8999167f`.
+  - CSS-only change: right-align wrapped toolbar rows, constrain width, reduce gap/padding and normalize language group margin. Source readback and reversible CSS change check passed; App.tsx unchanged, all session controls and handlers retained, Delete/Repeat outside toolbar. Button minimum dimensions unchanged.
+  - Pending build, browser and visual acceptance checks.
 
 ## Stage 4 — Consistency and compatibility
 
