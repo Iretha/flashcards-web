@@ -131,3 +131,7 @@ Prev                                       Next
 ## Tracking
 
 Mark tasks complete only after their acceptance criteria are met. Record commit references and verification results. Physical TV checks require access to the device; do not mark them complete based solely on browser emulation.
+
+## In-study answer visibility preference
+
+- Implementation committed; acceptance pending. Auto-show answer beside Repeat shares the existing persisted `answersOpen` setting with Start/Resume. Explicit changes update the current answer and clear prior per-card overrides; manual disclosure retains existing per-card history behavior. Enabling cancels the timer; disabling starts a new countdown if enabled. Completed sessions remain read-only. No schema migration. Playwright assertions added for toggle and manual disclosure; runtime tests not executed.
