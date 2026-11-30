@@ -561,7 +561,8 @@ export default function App() {
           {complete && <button onClick={exitStudy}>Back to library</button>}
           </div>
         </> : <>
-          {!complete && <h1>Session unavailable</h1>}
+          {!complete && <h1>{session?.applied && session.eligibleTotal === 0 ? 'No cards match the applied filters' : 'Session unavailable'}</h1>}
+          {complete && session?.applied && session.eligibleTotal === 0 && <p role="status">No cards match the applied filters.</p>}
           <div className="study-deck-context" style={{ display: 'contents' }}>{studyClassification}</div>
           <button onClick={exitStudy}>Back to library</button>
         </>}
