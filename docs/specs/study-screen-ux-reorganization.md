@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-11 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-12 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -87,6 +87,9 @@ Prev                                       Next
   - Static WCAG relative-luminance audit (Dark/Light): primary text on surface 15.24/13.93; muted text 9.77/6.14; Remaining text 11.72/6.87; Delete on control 8.02/5.98; timer 12.40/6.64. Control border on control improved from 1.44/2.46 to 4.17/3.85 using existing toggle-border tokens. Source-link hover now uses control background (text contrast 12.26/11.71 instead of dark 1.24); Ask ChatGPT hover uses surface-raised. Decorative divider unchanged. Source readback passed.
   - Pending browser/computed-style and visual readability checks, including actual TV; static ratios are not a full accessibility audit.
 - [ ] **UX-12** — Ensure responsive layout without horizontal overflow or overlap.
+  - Implementation: `967736f367f36ddef7464724b76a1d6fc0be8abc`.
+  - CSS-only responsive safeguards: constrain intrinsic widths, wrap card/size/navigation groups, normalize filter row margins, retain local table/code scrolling, and at <=780px use full-width toolbar, toolbar-relative tooltips, non-floating AI provider row and hide decorative toolbar dots. Existing <=760px single-column filter grid retained. Source readback passed; App.tsx unchanged.
+  - Pending build and browser viewport/overflow/overlap measurements (including tooltip and expanded filter states), desktop/mobile/TV visual acceptance. No claim of verified absence of overflow yet.
 - [ ] **UX-13** — Preserve TV remote navigation and visible focus.
 - [ ] **UX-14** — Ensure logical tab order, accessible names and status announcements.
 - [ ] **UX-15** — Verify English and Bulgarian layouts.
