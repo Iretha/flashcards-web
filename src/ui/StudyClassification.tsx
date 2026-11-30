@@ -35,7 +35,7 @@ function Filter<T>({ label, all, options, values, name, change, search, bg }: {
         }
       }
     }}>
-      <summary aria-label={`${label}: ${summary}`}>{summary}</summary>
+      <summary aria-label={`${label}: ${values.length ? summary : bg ? 'Всички' : 'All'}`}>{values.length ? summary : bg ? 'Всички' : 'All'}</summary>
       <fieldset aria-label={label}>
         {search && <input type="search" aria-label={bg ? 'Търсене на теми' : 'Search topics'} value={query} onChange={event => setQuery(event.target.value)} />}
         {options.filter(value => !search || name(value).toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(value =>
