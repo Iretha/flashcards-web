@@ -438,6 +438,8 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 .study-classification > details > .study-classification-trigger::-webkit-details-marker { display: none; }
 .study-classification-trigger > svg { flex-shrink: 0; }
 .study-classification-trigger > span { min-width: 0; }
+.study-classification-trigger { flex-wrap: wrap; }
+.study-classification-trigger > .study-remaining-badge { display: inline-block; padding: .25rem .65rem; border-radius: .5rem; background: var(--accent); color: var(--accent-text); font-weight: 700; }
 .study-classification > details[open] > .study-classification-trigger > .study-classification-chevron { transform: rotate(180deg); }
 .study-classification > details { width: 100%; min-width: 0; box-sizing: border-box; }
 .study-classification > details[open] > :is(.classification-settings, dl) { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin-inline: 0; }
