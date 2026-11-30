@@ -67,6 +67,9 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   await expect(stage.locator('.study-card-content .study-card-actions').getByRole('switch', { name: 'Repeat' })).toBeVisible();
   await expect(stage.locator('.study-classification-trigger')).toHaveAccessibleName('Filters and sorting');
   await expect(stage.locator('#study-remaining-count')).toContainText('remaining');
+  await expect(stage.locator('.study-classification-trigger #study-remaining-count')).toHaveCount(0);
+  await expect(stage.locator('.study-classification-header .study-deck-title')).toBeVisible();
+  await expect(stage.locator('.study-classification-trigger')).toHaveAttribute('aria-controls', 'study-classification-panel');
   await expect(answer.locator(':scope > summary')).toHaveAttribute('aria-controls', 'study-answer');
   await expect(answer).toHaveJSProperty('open', false);
   for (const name of ['Learned', 'Explain Simply', 'Detailed Explanation', 'More Details', 'Example']) {
@@ -199,7 +202,7 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   await expect(noTopics).toBeHidden();
   await panel.getByLabel('Sort by').selectOption('priority');
   await panel.getByLabel('Direction').selectOption('desc');
-  await expect(panel.locator('#study-filter-count')).toHaveText('(2 of 2 cards)');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(2/2)');
   await panel.getByRole('button', { name: 'Cancel changes' }).click();
   await expect(panel.getByLabel('Sort by')).toHaveValue('default');
   await topics.click();
@@ -215,16 +218,16 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   await expect(page.getByRole('alert')).toContainText('The session changed');
   await expect(apply).toBeEnabled();
   await expect(noTopics).toBeChecked();
-  await expect(panel.locator('#study-filter-count')).toHaveText('(2 of 2 cards)');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(2/2)');
   await apply.click();
-  await expect(panel.locator('#study-filter-count')).toHaveText('(1 of 2 cards)');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(1/2)');
   await expect(page.getByText('What is atomicity?', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Session complete' })).toBeVisible();
   await expect(panel.getByRole('button', { name: 'Apply', exact: true })).toHaveCount(0);
   await panel.getByRole('button', { name: 'Restart Session' }).click();
   await expect(page.getByRole('heading', { name: 'Session complete' })).toHaveCount(0);
-  await expect(panel.locator('#study-filter-count')).toHaveText('(1 of 2 cards)');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(1/2)');
 
   const current = await (await page.request.get('/api/study')).json();
   const configured = await page.request.post('/api/study/configure', {
