@@ -104,7 +104,11 @@ export default function StudyClassification({ session, busy, apply, restart }: {
     }
   }}>
     <details>
-      <summary>{bg ? 'Филтри и подредба' : 'Filters and sorting'} <span role="status">{bg ? `(${session.eligibleTotal} от ${session.scopeTotal} карти)` : `(${session.eligibleTotal} of ${session.scopeTotal} cards)`}</span></summary>
+      <summary className="study-classification-trigger">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6" /></svg>
+        <span>{bg ? 'Филтри и подредба' : 'Filters and sorting'} <span role="status">{bg ? `(${session.eligibleTotal} от ${session.scopeTotal} карти)` : `(${session.eligibleTotal} of ${session.scopeTotal} cards)`}</span></span>
+        <svg className="study-classification-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
       {complete ? <dl>
         {rows.map(([label, selected]) => <div key={label}><dt>{label}</dt><dd>{selected}</dd></div>)}
         <div><dt>{bg ? 'Подредба' : 'Sort by'}</dt><dd>{names[sorting.field]} · {directionName(sorting.direction)}</dd></div>
