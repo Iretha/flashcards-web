@@ -579,3 +579,37 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
   .study-toolbar > .answer-size-sidebar { justify-self: center; }
   .study-session-actions { justify-content: flex-end; }
 }
+
+/* Minimal study chrome; preserve remote-friendly hit areas and focus. */
+.study { padding-inline: clamp(1rem, 2.5vw, 2rem); }
+.study.panel { border-color: transparent; }
+.study-active .study-session-controls > .between > .study-toolbar { margin: 0; }
+.study .study-toolbar {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 0 .35rem;
+}
+.study .study-toolbar button {
+  background: transparent;
+  border-color: transparent;
+}
+.study .study-toolbar button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.study .study-toolbar button:not(:disabled):not([aria-disabled=true]):not([aria-pressed=true]):hover {
+  background: var(--control);
+}
+.study .study-card-actions .study-delete {
+  background: transparent;
+  border-color: transparent;
+}
+.study .study-card-actions .study-delete:hover {
+  background: var(--control);
+  border-color: var(--danger);
+}
+.study-active .study-card-content > .study-card-actions { margin-block-start: 0; }
+.study-active .study-card-content > .study-question-row { margin-block-start: .1rem; }
