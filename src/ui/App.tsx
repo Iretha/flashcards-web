@@ -525,7 +525,7 @@ export default function App() {
             <label className="answer-toggle">
               <input type="checkbox" role="switch" checked={session.answersOpen} disabled={busy || complete} onChange={event => studyAction('answersOpen', { answersOpen: event.target.checked })} />
               <span className="answer-toggle-track" aria-hidden="true" />
-              <span>{session.language === 'bg' ? 'Автоматичен отговор' : 'Auto-show answer'}</span>
+              <span>{session.language === 'bg' ? 'Автоматичен отговор' : 'Show answer'}</span>
             </label>
             <label className="answer-toggle">
               <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
