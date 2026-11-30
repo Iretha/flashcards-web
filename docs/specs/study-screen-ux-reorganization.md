@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-06 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-07 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -64,6 +64,9 @@ Prev                                       Next
 ## Stage 3 — Card controls
 
 - [ ] **UX-07** — Move Delete to the left of card actions; preserve danger styling, confirmation and Owner/Collaborator permissions.
+  - Implementation: `d90aa91bd3cfcfba1b38d1ab0dae92c4803d5180`, `ec446f9b7ec7f1cd31a0ea078642bb0884b55f73`.
+  - Source readback and reversible move check passed: single Delete button in left-aligned card actions after divider, existing canEdit guard, confirmation, disabled state, API and reload unchanged. Danger border, button dimensions and tooltip styling preserved; obsolete toolbar separator removed. Repeat remains in deck row until UX-08.
+  - Pending build, browser, permission regression and visual acceptance checks.
 - [ ] **UX-08** — Group Delete on the left and Repeat on the right immediately above the question.
 - [ ] **UX-09** — Keep general toolbar right-aligned and compact: font size, language, Refresh, Timer, Fullscreen and Pause/Exit.
 
