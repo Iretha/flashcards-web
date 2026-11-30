@@ -502,18 +502,14 @@ export default function App() {
             setSession(await api<Session>('study'));
             setNow(Date.now());
           })}>Reload session</button>}
-          <div className="study-deck-row" style={{ justifyContent: session.applied ? 'flex-end' : 'space-between' }}>
-            {!session.applied && <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>}
-            <label className="answer-toggle">
-              <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
-              <span className="answer-toggle-track" aria-hidden="true" />
-              <span>Repeat</span>
-            </label>
-          </div>
+          {!session.applied && <div className="study-deck-row">
+            <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>
+          </div>}
           </div>
           <hr className="study-context-divider" aria-hidden="true" style={{ border: 0, borderTop: '1px solid var(--border)', margin: '.5rem 0', width: '100%' }} />
           <div className="study-card-content" style={{ display: 'contents' }}>
-              {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit && <div className="study-card-actions">
+          <div className="study-card-actions">
+              {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit &&
                 <button type="button" className="danger study-delete" aria-label="Delete question" disabled={busy} onClick={() => {
                   if (!window.confirm('Permanently delete this question and all its translations from the deck? This cannot be undone.')) return;
                   void run(async () => {
@@ -524,8 +520,13 @@ export default function App() {
                 }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>
                   <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Delete question</span>
-                </button>
-              </div>}
+                </button>}
+            <label className="answer-toggle">
+              <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
+              <span className="answer-toggle-track" aria-hidden="true" />
+              <span>Repeat</span>
+            </label>
+          </div>
           {!selectedLanguage.translation && <p role="alert">Primary language content is missing or incomplete. Edit this card before studying.</p>}
           <div className="study-question-row">
           {activeCard.classificationMetadata?.provenance?.sources[0] && <a className="question-source-link"
