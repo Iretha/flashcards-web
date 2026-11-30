@@ -680,3 +680,23 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 :root[data-theme="light"] .study .answer-panel > summary { border-color: #e0e0e0; }
 :root[data-theme="light"] .study .card-sources > summary { border-color: #e5e5e5; }
 :root[data-theme="light"] .study .study-toolbar button:not([aria-pressed=true]):not([aria-expanded=true]) { border-color: transparent; }
+
+/* Light mode: violet is reserved for interactive state, not decoration. */
+:root[data-theme="light"] {
+  --state-accent: #8064c7;
+  --focus: var(--state-accent);
+  --surface-raised: #f7f7f7;
+  --control: #f5f5f5;
+}
+:root[data-theme="light"] input[type=checkbox],
+:root[data-theme="light"] progress { accent-color: var(--state-accent); }
+:root[data-theme="light"] .answer-toggle > input:checked + .answer-toggle-track {
+  background: var(--state-accent);
+  border-color: var(--state-accent);
+}
+:root[data-theme="light"] .answer-toggle > input:focus-visible + .answer-toggle-track,
+:root[data-theme="light"] .study .answer-toggle > input:focus + .answer-toggle-track,
+:root[data-theme="light"] .question-source-link:focus-visible { outline-color: var(--focus); }
+:root[data-theme="light"] button:is(.primary, [aria-pressed=true], [aria-expanded=true]) { background: #e3e3e3; }
+:root[data-theme="light"] .study .study-classification-header > .study-classification-trigger { background: transparent; }
+:root[data-theme="light"] .study .study-classification-header > .study-classification-trigger:hover { background: var(--control); }
