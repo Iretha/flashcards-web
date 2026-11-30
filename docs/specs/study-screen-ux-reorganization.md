@@ -20,9 +20,9 @@ Prioritize the question and answer, group controls by scope, and reduce vertical
 
 ```text
 Languages (left)     Font size (center)     Session actions (right)
-[35 remaining] Deck title                         [Filters (37/37)]
+Deck title                                        [Filters (37/37)]
+35 cards remaining
 Expanded filter settings (when open, full width)
------------------------------------------------
 [Delete]                               [Repeat]
 Question
 Answer
@@ -117,6 +117,7 @@ Prev                                       Next
   - Resume on a Node 24+ checkout of this branch: `npm ci` then `npm test`; record actual exit code and test totals before acceptance. UX-19 not started.
 - [ ] **UX-19** — Run Playwright tests.
 - [ ] **UX-20** — Visually verify desktop, mobile and TV.
+  - Owner-approved refinement: distinct theme-aware deck context surface, title above subdued localized remaining status, transparent Filters control, no surrounding horizontal dividers, modest spacing. Existing focus and status semantics retained. Updated Playwright assertion. Commits: `e920c82d21df3a42eb97c874655ec8e6dd49f2f2`, `72917e59db320b4eb7a52959fd6fe24102f1529b`, `585cb4bafb6bb83683ed74869703faaa1c05b9c2`. Source readback passed; runtime and visual acceptance pending.
   - Owner-approved minimalist refinement: transparent full-width toolbar and inactive controls, active language accent retained, theme-aware hover and existing focus outlines, subtle bottom divider, zero toolbar outer margin, reduced inline study padding, transparent outer panel border and Delete chrome, reduced card action spacing without shrinking hit areas. CSS commit: `2b162f501580b5d871343d5b2f1f79a412154e37`. Source readback passed; visual and runtime acceptance pending.
   - Final owner-approved design: full-width three-group toolbar in DOM order (languages, centered font size, session actions), Remaining before deck title, Filters right; compact vertical padding, subdued occurrence count and metadata, AI provider divider. Single-column toolbar at <=1000px preserves controls and wrapping. Implementation commits: `2f0b8774ee2087b2b527a03fe553a88863272b86`, `d28848d88b3e1df3cd9cb0bbf1ecb40ab8c57c40`, `c6ee35c27cab1eb2a30fc4949889f8d6cecb87fe`, `4f49f4dddaf4f655e93cb621cdd9bbbb5b0c8918`. Source readback passed; runtime, geometry, dark theme and TV checks pending.
   - Owner-approved variant B supersedes the earlier two-row UX-02/04/06 layout: deck title left, compact Filters (eligible/scope) and independent Remaining status right, wrapping on narrow screens. Full-width panel below uses a native button with aria-expanded/aria-controls and retains draft state while hidden. Full accessible filter name retained. Commits: `b25e3ae587c18fa1e0108256be5ed8a8c144eee3`, `2da59f62d1191b226ad1d27e74099d83c0702495`, `959667335acbca66785fd7bdc7a7a5fc1b54cc73`, `cadbf4ca2b71ff64cef6934ccab3a6a75789c769`. Source readback passed; build, Playwright, remote navigation and rendered layout pending.
