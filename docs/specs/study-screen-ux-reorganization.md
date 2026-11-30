@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-15 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-16 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -103,6 +103,9 @@ Prev                                       Next
   - Static review of StudyClassification and classificationLabels in both languages identified longer labels (e.g. Начин на създаване, Всички начини на създаване, Artificial Intelligence). Adaptive filter grid uses auto-fit with 10rem preferred minimum; existing single-column mobile breakpoint retained. Filter labels and buttons can wrap. Source readback passed; App.tsx and StudyClassification.tsx unchanged. Existing mixed-language UI labels retained; this task is layout compatibility, not full UI translation.
   - Pending build and rendered EN/BG layout checks on desktop/mobile/TV, including native select rendering and long labels; no runtime verification performed.
 - [ ] **UX-16** — Verify Active, Complete, History and empty filtered result states.
+  - Implementation: `bd51676c6685f2cd3764e71793b6706d2701c36e`.
+  - Static state review: active card retains toolbar, deck context, card actions and navigation; Complete retains heading, read-only applied filters and Restart Session; History marker retained in both count variants. No-card classified sessions with eligibleTotal zero now explicitly distinguish empty filtered results from unavailable sessions, including Complete. Existing filter component and Back to library remain available. Source readback passed; no session transition or API changes.
+  - Pending build and runtime state matrix (including actual zero-result API response, restart, history navigation and permissions); no browser acceptance performed.
 
 ## Stage 5 — Verification and release
 
