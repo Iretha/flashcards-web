@@ -510,6 +510,7 @@ export default function App() {
           </div>
           </div>
           <div className="study-deck-context" style={{ display: 'contents' }}>
+          <p className="muted study-note">{activeCard.title}</p>
           {studyClassification}
           {error && <button disabled={busy} onClick={() => void run(async () => {
             setSession(await api<Session>('study'));
@@ -517,7 +518,6 @@ export default function App() {
           })}>Reload session</button>}
           <div className="study-deck-row">
             <div style={{ minWidth: 0 }}>
-              <p className="muted study-note">{activeCard.title}</p>
               <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>
             </div>
             <label className="answer-toggle">
