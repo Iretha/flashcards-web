@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 and UX-02 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-03 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -42,6 +42,9 @@ Prev                                       Next
   - Source readback confirms title precedes filters and Remaining, outside the expandable filter component. Reversible change check confirms only the title moved.
   - Pending runtime/build and visual acceptance checks.
 - [ ] **UX-03** — Add a subtle horizontal divider between deck context and card content.
+  - Implementation: `7632b21b1146afbfa91dbc9ae90e1d1cb11396ae`.
+  - Source readback confirms a single decorative, non-focusable divider at the active card boundary; 1px theme border, .5rem vertical margins, full width. No divider in the no-card branch. Insertion-only check passed.
+  - Pending runtime/build and visual acceptance checks.
 
 ## Stage 2 — Filters and progress
 
