@@ -145,3 +145,7 @@ Dark-mode counterpart: soften the focused study container outline (#343e56), Ans
 ## Neutral Graphite light theme
 
 Owner selected Neutral Graphite: background #ededed, surface #f8f8f8, raised surface #ebebeb, controls #e6e6e6, accent #404040, primary text #252525, muted #666666. Neutralize light-only focus, borders and code surfaces; retain semantic danger/error colors and syntax highlighting. Dark theme unchanged. Visual and runtime acceptance pending.
+
+## Airy light theme refinement
+
+Owner selected Airy instead of Neutral Graphite: background #f5f5f5, surface #ffffff, raised surface #f3f3f3, controls #eeeeee, accent #303030. Keep neutral text, focus and semantic colors; dark theme unchanged. Visual and runtime acceptance pending.
