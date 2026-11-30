@@ -645,3 +645,8 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 :root[data-theme="light"] .study.panel:focus { outline-color: #dce2eb; }
 :root[data-theme="light"] .study .answer-panel > summary { border-color: #b5c0d0; }
 :root[data-theme="light"] .study .card-sources > summary { border-color: #cdd5e0; color: #606c80; }
+
+/* Dark study surfaces: match the light-mode visual hierarchy. */
+:root:not([data-theme="light"]) .study.panel:focus { outline-color: #343e56; }
+:root:not([data-theme="light"]) .study .answer-panel > summary { border-color: #596680; }
+:root:not([data-theme="light"]) .study .card-sources > summary { border-color: #46516a; color: #aab6ce; }
