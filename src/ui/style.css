@@ -637,3 +637,6 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
   color: var(--text-primary);
   border-color: var(--toggle-border);
 }
+
+.study-card-toggles { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1rem; margin-inline-start: auto; min-width: 0; }
+.study-card-toggles > .answer-toggle { align-self: center; }
