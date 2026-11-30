@@ -640,3 +640,8 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 
 .study-card-toggles { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1rem; margin-inline-start: auto; min-width: 0; }
 .study-card-toggles > .answer-toggle { align-self: center; }
+
+/* Light study surfaces: soften decorative borders, retain control focus. */
+:root[data-theme="light"] .study.panel:focus { outline-color: #dce2eb; }
+:root[data-theme="light"] .study .answer-panel > summary { border-color: #b5c0d0; }
+:root[data-theme="light"] .study .card-sources > summary { border-color: #cdd5e0; color: #606c80; }
