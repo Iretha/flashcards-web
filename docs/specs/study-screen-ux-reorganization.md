@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-09 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-10 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -79,6 +79,9 @@ Prev                                       Next
 ## Stage 4 — Consistency and compatibility
 
 - [ ] **UX-10** — Optimize spacing without unnecessary vertical gaps.
+  - Implementation: `91a3654004ac6a641acfa46bbb88368f26552899`.
+  - CSS-only spacing scoped to active study screen: reset margins on display: contents wrappers, normalize session toolbar row margin, apply .35rem deck and question spacing and .5rem card sibling spacing. Source readback and reversible insertion check passed; App.tsx unchanged. Existing divider, typography and control sizes retained.
+  - Pending build, browser and visual acceptance checks; actual rendered spacing not measured.
 - [ ] **UX-11** — Verify contrast and readability in Light and Dark themes.
 - [ ] **UX-12** — Ensure responsive layout without horizontal overflow or overlap.
 - [ ] **UX-13** — Preserve TV remote navigation and visible focus.
