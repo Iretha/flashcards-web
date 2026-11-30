@@ -509,3 +509,39 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
   outline-offset: 3px;
 }
 .study .answer-toggle > input:focus { outline: none; }
+
+/* Align study filter controls without changing other application rows. */
+.study .classification-settings { --classification-control-height: max(48px, 2.75rem); }
+.study .classification-settings > .classification-sort-row {
+  align-items: flex-end;
+  gap: .5rem;
+  margin: .5rem 0 0;
+}
+.study .classification-sort-row > * { margin: 0; }
+.study .classification-sort-row > label { min-width: 0; }
+.study .classification-sort-row :is(select, button) {
+  min-height: var(--classification-control-height);
+  padding: .55rem .9rem;
+  line-height: 1.55;
+}
+.study .classification-grid > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: .15rem;
+}
+.study .classification-grid > div > .classification-filter {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+}
+.study .classification-grid > div > .classification-filter > summary {
+  flex: 1;
+  min-height: var(--classification-control-height);
+}
+.study .classification-grid > div > .classification-filter[open] > summary { flex: 0 0 auto; }
+@supports not (grid-template-rows: subgrid) {
+  .study .classification-grid > div { display: flex; flex-direction: column; }
+  .study .classification-grid > div > .classification-filter { flex: 1; }
+}
