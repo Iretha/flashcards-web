@@ -630,3 +630,10 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 .study .study-classification-header > .study-classification-trigger:hover { background: var(--control); }
 .study .study-classification-header > .study-classification-trigger[aria-expanded=true] { border-color: var(--toggle-border); }
 .study-active .study-card-content > .study-card-actions { margin-block-start: .35rem; }
+
+/* Neutral selected language; keep focus and selection distinct. */
+.study .study-toolbar .language-controls button[aria-pressed=true] {
+  background: var(--control);
+  color: var(--text-primary);
+  border-color: var(--toggle-border);
+}
