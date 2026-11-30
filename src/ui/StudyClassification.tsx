@@ -104,7 +104,7 @@ export default function StudyClassification({ session, busy, apply, restart }: {
     }
   }}>
     <details>
-      <summary>{bg ? 'Филтри и подредба' : 'Filters and sorting'}</summary>
+      <summary>{bg ? 'Филтри и подредба' : 'Filters and sorting'} <span role="status">{bg ? `(${session.eligibleTotal} от ${session.scopeTotal} карти)` : `(${session.eligibleTotal} of ${session.scopeTotal} cards)`}</span></summary>
       {complete ? <dl>
         {rows.map(([label, selected]) => <div key={label}><dt>{label}</dt><dd>{selected}</dd></div>)}
         <div><dt>{bg ? 'Подредба' : 'Sort by'}</dt><dd>{names[sorting.field]} · {directionName(sorting.direction)}</dd></div>
@@ -133,9 +133,8 @@ export default function StudyClassification({ session, busy, apply, restart }: {
         </div>
       </fieldset>}
     </details>
-    <div className="row">
-      <span role="status">{bg ? `Приложено: ${session.eligibleTotal} от ${session.scopeTotal} карти` : `Applied: ${session.eligibleTotal} of ${session.scopeTotal} cards`}</span>
-      {complete && <button className="primary" disabled={busy} onClick={restart}>{bg ? 'Започни отначало' : 'Restart Session'}</button>}
-    </div>
+    {complete && <div className="row">
+      <button className="primary" disabled={busy} onClick={restart}>{bg ? 'Започни отначало' : 'Restart Session'}</button>
+    </div>}
   </div>;
 }
