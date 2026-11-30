@@ -434,6 +434,11 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 .study-classification { display: grid; gap: .5rem; min-width: 0; }
 .study-classification summary { cursor: pointer; padding: .55rem; min-height: 2.75rem; overflow-wrap: anywhere; }
 .study-classification :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.study-classification > details > .study-classification-trigger { display: flex; align-items: center; gap: .45rem; width: fit-content; max-width: 100%; box-sizing: border-box; list-style: none; }
+.study-classification > details > .study-classification-trigger::-webkit-details-marker { display: none; }
+.study-classification-trigger > svg { flex-shrink: 0; }
+.study-classification-trigger > span { min-width: 0; }
+.study-classification > details[open] > .study-classification-trigger > .study-classification-chevron { transform: rotate(180deg); }
 .classification-settings { min-width: 0; border: 0; padding: .5rem 0; }
 .classification-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
 .classification-filter fieldset { min-width: 0; max-height: 18rem; overflow: auto; padding: .5rem; overflow-wrap: anywhere; }
