@@ -452,6 +452,7 @@ export default function App() {
         style={{ '--answer-scale': answerSize / 100 } as CSSProperties}>
         {complete && <h1>Session complete</h1>}
         {activeCard && session ? <>
+          <div className="study-session-controls" style={{ display: 'contents' }}>
           <div className="between" style={{ justifyContent: 'flex-end' }}>
             <div className="study-toolbar" role="group" aria-label="Study controls">
               {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit && <>
@@ -507,6 +508,8 @@ export default function App() {
               <button disabled={busy} aria-label="Pause / Exit" onClick={exitStudy}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg><span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Pause / Exit</span></button>
             </div>
           </div>
+          </div>
+          <div className="study-deck-context" style={{ display: 'contents' }}>
           {studyClassification}
           {error && <button disabled={busy} onClick={() => void run(async () => {
             setSession(await api<Session>('study'));
@@ -523,6 +526,8 @@ export default function App() {
               <span>Repeat</span>
             </label>
           </div>
+          </div>
+          <div className="study-card-content" style={{ display: 'contents' }}>
           {!selectedLanguage.translation && <p role="alert">Primary language content is missing or incomplete. Edit this card before studying.</p>}
           <div className="study-question-row">
           {activeCard.classificationMetadata?.provenance?.sources[0] && <a className="question-source-link"
@@ -555,9 +560,10 @@ export default function App() {
             </div>
           </div>
           {complete && <button onClick={exitStudy}>Back to library</button>}
+          </div>
         </> : <>
           {!complete && <h1>Session unavailable</h1>}
-          {studyClassification}
+          <div className="study-deck-context" style={{ display: 'contents' }}>{studyClassification}</div>
           <button onClick={exitStudy}>Back to library</button>
         </>}
       </section>}
