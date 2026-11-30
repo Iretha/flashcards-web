@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-07 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-08 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -36,7 +36,7 @@ Prev                                       Next
 - [ ] **UX-01** — Separate Session Controls, Deck Context and Card Content; controls belong to their respective scope.
   - Structural implementation: `e824ed41cc5d570243dfa59106535530d7466117`.
   - Verified by source readback and reversible wrapper-only change check. Containers use `display: contents` to preserve existing layout until later tasks.
-  - Pending acceptance: Delete and Repeat remain in their original positions until UX-07/08; runtime/build and visual checks not executed. Do not count as fully accepted yet.
+  - Pending acceptance: Delete and Repeat relocation implemented in UX-07/08; runtime/build and visual checks not executed. Do not count as fully accepted yet.
 - [ ] **UX-02** — Move deck title above filters and progress; visible regardless of filter expansion.
   - Implementation: `9e32b69b6e5f452c2e291e4c6f1638c5bbbceee2`.
   - Source readback confirms title precedes filters and Remaining, outside the expandable filter component. Reversible change check confirms only the title moved.
@@ -68,6 +68,9 @@ Prev                                       Next
   - Source readback and reversible move check passed: single Delete button in left-aligned card actions after divider, existing canEdit guard, confirmation, disabled state, API and reload unchanged. Danger border, button dimensions and tooltip styling preserved; obsolete toolbar separator removed. Repeat remains in deck row until UX-08.
   - Pending build, browser, permission regression and visual acceptance checks.
 - [ ] **UX-08** — Group Delete on the left and Repeat on the right immediately above the question.
+  - Implementation: `7b0f617c7a456f5ea210971cdb338715d5144480`, `a25faad25ee7501541b99344a1dbd4739bb48c0a`.
+  - Source readback confirms shared card actions row, Delete permission guard scoped to button only, unchanged Repeat control and handler, right alignment even without Delete, and preserved standalone Remaining fallback. Empty deck row removed for classified sessions.
+  - Pending build, browser and visual acceptance checks.
 - [ ] **UX-09** — Keep general toolbar right-aligned and compact: font size, language, Refresh, Timer, Fullscreen and Pause/Exit.
 
 ## Stage 4 — Consistency and compatibility
