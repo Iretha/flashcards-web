@@ -700,3 +700,40 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 :root[data-theme="light"] button:is(.primary, [aria-pressed=true], [aria-expanded=true]) { background: #e3e3e3; }
 :root[data-theme="light"] .study .study-classification-header > .study-classification-trigger { background: transparent; }
 :root[data-theme="light"] .study .study-classification-header > .study-classification-trigger:hover { background: var(--control); }
+
+/* Dark mode: match Airy's restrained hierarchy while retaining navy surfaces. */
+:root:not([data-theme="light"]) {
+  --state-accent: #b09ae8;
+  --accent: #bcc6df;
+  --accent-text: #181d30;
+  --focus: var(--state-accent);
+  --inline-code: #d6c9f5;
+  --surface-hover: #303952;
+}
+:root:not([data-theme="light"]) :is(h1, h2, .brand, .study .study-question) { font-weight: 600; }
+:root:not([data-theme="light"]) :is(button, .button, summary, label) { font-weight: 500; }
+:root:not([data-theme="light"]) :is(input:not([type=checkbox]), select, textarea) { border-color: var(--toggle-border); }
+:root:not([data-theme="light"]) button:is(.primary, [aria-pressed=true], [aria-expanded=true]) {
+  background: #414963;
+  color: var(--text-primary);
+  border-color: var(--toggle-border);
+}
+:root:not([data-theme="light"]) .study .study-toolbar button[aria-pressed=true] {
+  background: #414963;
+  color: var(--text-primary);
+  border-color: var(--toggle-border);
+}
+:root:not([data-theme="light"]) .study .study-classification-header > .study-classification-trigger {
+  background: transparent;
+  color: var(--text-primary);
+}
+:root:not([data-theme="light"]) .study .study-classification-header > .study-classification-trigger:hover { background: var(--control); }
+:root:not([data-theme="light"]) input[type=checkbox],
+:root:not([data-theme="light"]) progress { accent-color: var(--state-accent); }
+:root:not([data-theme="light"]) .answer-toggle > input:checked + .answer-toggle-track {
+  background: var(--state-accent);
+  border-color: var(--state-accent);
+}
+:root:not([data-theme="light"]) .answer-toggle > input:focus-visible + .answer-toggle-track,
+:root:not([data-theme="light"]) .study .answer-toggle > input:focus + .answer-toggle-track,
+:root:not([data-theme="light"]) .question-source-link:focus-visible { outline-color: var(--focus); }
