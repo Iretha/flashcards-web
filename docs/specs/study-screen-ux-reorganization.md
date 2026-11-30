@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-04 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-05 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -53,6 +53,9 @@ Prev                                       Next
   - Source readback confirms content-width summary with max-width constraint, decorative filter icon, rotating chevron, preserved native details/summary interaction and localized applied count. Filter settings and handlers unchanged.
   - Pending build, browser and visual acceptance checks.
 - [ ] **UX-05** — Expand filter settings to full available width; preserve all filters, sorting, Apply, Cancel and Clear All.
+  - Implementation: `b8992143402ece4ecc3f462cf59d80ff0e1a94f9`.
+  - CSS-only change: outer details and expanded settings/read-only summary use full available width with border-box sizing; compact trigger unchanged. Source readback and reversible change checks passed; StudyClassification.tsx blob unchanged, including all controls and handlers.
+  - Pending build, browser and visual acceptance checks.
 - [ ] **UX-06** — Place Remaining badge beside filters; both counts stay visible and retain existing update semantics.
 
 ## Stage 3 — Card controls
