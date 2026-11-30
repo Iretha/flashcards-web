@@ -153,3 +153,7 @@ Owner selected Airy instead of Neutral Graphite: background #f5f5f5, surface #ff
 ## Airy component refinement
 
 Owner approved lighter decorative borders (#e5e5e5), near-white controls (#f7f7f7), raised surfaces (#fafafa), medium-weight buttons/labels (500), headings (600), and softer active controls (gray fill, dark text, distinct border). Retain stronger input borders, visible focus, and checked-state cues; scope to light theme only. Browser/TV and accessibility acceptance pending.
+
+## Airy violet state accent
+
+Owner approved the reference-inspired neutral Airy palette with violet #8064c7 reserved for checkbox, toggle, progress and keyboard/remote focus states. Logo, primary buttons and panels remain neutral; raised surfaces #f7f7f7, controls #f5f5f5, active button fill #e3e3e3. Dark mode unchanged. Browser/TV acceptance pending.
