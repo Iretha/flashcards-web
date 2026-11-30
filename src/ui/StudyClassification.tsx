@@ -126,7 +126,7 @@ export default function StudyClassification({ session, busy, apply, restart }: {
           <button onClick={() => change({ topics: { values: [], includeNoTopics: false }, priorities: [], likelihoods: [], creationModes: [], cardTypes: [] })}>{bg ? 'Изчисти всички' : 'Clear All'}</button>
           <button disabled={!edited} onClick={() => setEdited(undefined)}>{bg ? 'Отмени промените' : 'Cancel changes'}</button>
         </div>
-        <div className="row">
+        <div className="row classification-sort-row">
           <label>{bg ? 'Подреди по' : 'Sort by'}<select value={sorting.field} onChange={event => setEdited({ ...draft, sorting: { field: event.target.value as ClassificationSort['field'], direction: event.target.value === 'default' ? 'asc' : sorting.direction } })}>
             {sortFields.map(field => <option key={field} value={field}>{names[field]}</option>)}
           </select></label>
