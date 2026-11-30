@@ -178,6 +178,7 @@ export default function App() {
     const next = await api<Session>('study/action', { action, id: current.id, version: current.version, ...values });
     setSession(next);
     if (action === 'language') setSettings(previous => ({ ...previous, language: next.language }));
+    if (action === 'answersOpen' || action === 'resume') setSettings(previous => ({ ...previous, answersOpen: next.answersOpen }));
     setNow(Date.now());
     if (next.status !== 'ACTIVE') await reload();
     return next;
@@ -520,11 +521,18 @@ export default function App() {
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>
                   <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Delete question</span>
                 </button>}
+            <div className="study-card-toggles">
+            <label className="answer-toggle">
+              <input type="checkbox" role="switch" checked={session.answersOpen} disabled={busy || complete} onChange={event => studyAction('answersOpen', { answersOpen: event.target.checked })} />
+              <span className="answer-toggle-track" aria-hidden="true" />
+              <span>{session.language === 'bg' ? 'Автоматичен отговор' : 'Auto-show answer'}</span>
+            </label>
             <label className="answer-toggle">
               <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
               <span className="answer-toggle-track" aria-hidden="true" />
               <span>Repeat</span>
             </label>
+            </div>
           </div>
           {!selectedLanguage.translation && <p role="alert">Primary language content is missing or incomplete. Edit this card before studying.</p>}
           <div className="study-question-row">
