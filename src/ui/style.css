@@ -162,6 +162,12 @@ progress { display: block; width: 100%; accent-color: var(--accent); }
 }
 .study .study-note { font-size: max(11pt, .925rem); line-height: 1.35; }
 .study.stack > :is(.markdown, .study-note) { margin-top: .5rem; }
+/* Study wrappers use display: contents; apply spacing to their rendered children. */
+.study-active.stack > :is(.study-session-controls, .study-deck-context, .study-card-content) { margin: 0; }
+.study-active .study-session-controls > .between { margin: 0 0 .5rem; }
+.study-active .study-deck-context > * + * { margin-block-start: .35rem; }
+.study-active .study-card-content > * + * { margin-block-start: .5rem; }
+.study-active .study-card-content > .study-question-row { margin-block-start: .35rem; }
 .actions button { min-height: 56px; }
 .study-navigation { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
 .study-navigation-next { display: flex; align-items: center; gap: .75rem; }
