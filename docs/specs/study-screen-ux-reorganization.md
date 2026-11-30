@@ -20,8 +20,7 @@ Prioritize the question and answer, group controls by scope, and reduce vertical
 
 ```text
 Session toolbar (right aligned)
-Deck title
-[Filters and sorting (37 of 37)] [35 remaining]
+Deck title                         [Filters (37/37)] [35 remaining]
 Expanded filter settings (when open, full width)
 -----------------------------------------------
 [Delete]                               [Repeat]
@@ -118,6 +117,7 @@ Prev                                       Next
   - Resume on a Node 24+ checkout of this branch: `npm ci` then `npm test`; record actual exit code and test totals before acceptance. UX-19 not started.
 - [ ] **UX-19** — Run Playwright tests.
 - [ ] **UX-20** — Visually verify desktop, mobile and TV.
+  - Owner-approved variant B supersedes the earlier two-row UX-02/04/06 layout: deck title left, compact Filters (eligible/scope) and independent Remaining status right, wrapping on narrow screens. Full-width panel below uses a native button with aria-expanded/aria-controls and retains draft state while hidden. Full accessible filter name retained. Commits: `b25e3ae587c18fa1e0108256be5ed8a8c144eee3`, `2da59f62d1191b226ad1d27e74099d83c0702495`, `959667335acbca66785fd7bdc7a7a5fc1b54cc73`, `cadbf4ca2b71ff64cef6934ccab3a6a75789c769`. Source readback passed; build, Playwright, remote navigation and rendered layout pending.
   - Owner-approved compact filter summaries: All / Всички for unselected filters, contextual accessible names retained; selected summaries and read-only Complete descriptions unchanged. Updated affected Playwright locator. Commits: `eace0c9cc895cd292366b85795123e4bee637c54`, `cfe29f96b639775592b8e720e8ede0344107f0f9`. Source readback passed; runtime tests pending.
   - Owner screenshot review identified vertically centered sorting buttons and uneven filter disclosure heights. Follow-up fixes: `f1a67d9176f57fe843966ea4229c398e3511fbf3`, `7e8e5995966cea0d1af73c7350eff439c71a6bd4`. Scoped sort row bottom alignment, shared control sizing and spacing, equal-height filter summaries using subgrid with flex fallback. Source readback passed; rendered alignment, expanded filters and TV compatibility still require verification. No test execution or deployment.
 - [ ] **UX-21** — Regression-check filtering, sorting and study session behavior.
