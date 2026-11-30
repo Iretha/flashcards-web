@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-05 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-06 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -57,6 +57,9 @@ Prev                                       Next
   - CSS-only change: outer details and expanded settings/read-only summary use full available width with border-box sizing; compact trigger unchanged. Source readback and reversible change checks passed; StudyClassification.tsx blob unchanged, including all controls and handlers.
   - Pending build, browser and visual acceptance checks.
 - [ ] **UX-06** — Place Remaining badge beside filters; both counts stay visible and retain existing update semantics.
+  - Implementation: `f770946ea2fd4ddab76437d864d2745b05f74bdf`, `776c87b6d08e171a716d56cc17fb01176d2a40f1`, `1e11b57f565ea9fa7b88c1f2460118333948c978`.
+  - Source readback confirms Remaining in native summary alongside applied count, theme-aware badge and wrapping; original standalone badge retained when applied classification is absent. Both counters use existing session fields, History retained. Badge is part of disclosure click target. Repeat remains in its existing row.
+  - Pending build, browser and visual acceptance checks.
 
 ## Stage 3 — Card controls
 
