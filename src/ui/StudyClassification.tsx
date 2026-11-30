@@ -55,11 +55,12 @@ function Filter<T>({ label, all, options, values, name, change, search, bg }: {
   </div>;
 }
 
-export default function StudyClassification({ session, busy, apply, restart }: {
-  session: Session & { applied: Applied }; busy: boolean;
+export default function StudyClassification({ session, busy, apply, restart, deckTitle }: {
+  session: Session & { applied: Applied }; busy: boolean; deckTitle?: string;
   apply: (draft: Applied, applied: () => void) => void; restart: () => void;
 }) {
   const [edited, setEdited] = useState<Applied>();
+  const [expanded, setExpanded] = useState(false);
   const draft = (session.status === 'ACTIVE' ? edited : undefined) ?? session.applied;
   const { filters, sorting } = draft;
   const options = session.availableOptions;
@@ -93,23 +94,23 @@ export default function StudyClassification({ session, busy, apply, restart }: {
     [names.cardType, filters.cardTypes.map(typeName).join(', ') || labels.allCardTypes],
   ];
   return <div className="study-classification" onKeyDown={event => {
-    if (backKeys.includes(event.key) && event.currentTarget.querySelector('details[open]')) {
+    if (backKeys.includes(event.key) && expanded) {
       event.preventDefault();
       event.stopPropagation();
-      const panel = event.currentTarget.querySelector('details');
-      if (panel) {
-        panel.open = false;
-        panel.querySelector('summary')?.focus();
-      }
+      setExpanded(false);
+      event.currentTarget.querySelector<HTMLButtonElement>('.study-classification-trigger')?.focus();
     }
   }}>
-    <details>
-      <summary className="study-classification-trigger" aria-label={bg ? 'Филтри и подредба' : 'Filters and sorting'} aria-describedby="study-filter-count study-remaining-count">
+    <div className="study-classification-header">
+      {deckTitle && <p className="study-note study-deck-title">{deckTitle}</p>}
+      <button type="button" className="study-classification-trigger" aria-expanded={expanded} aria-controls="study-classification-panel" aria-label={bg ? 'Филтри и подредба' : 'Filters and sorting'} aria-describedby="study-filter-count study-remaining-count" onClick={() => setExpanded(value => !value)}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6" /></svg>
-        <span>{bg ? 'Филтри и подредба' : 'Filters and sorting'} <span id="study-filter-count" role="status">{bg ? `(${session.eligibleTotal} от ${session.scopeTotal} карти)` : `(${session.eligibleTotal} of ${session.scopeTotal} cards)`}</span></span>
+        <span>{bg ? 'Филтри' : 'Filters'} <span id="study-filter-count" role="status" aria-label={bg ? `${session.eligibleTotal} от ${session.scopeTotal} карти` : `${session.eligibleTotal} of ${session.scopeTotal} cards`}>({session.eligibleTotal}/{session.scopeTotal})</span></span>
         <svg className="study-classification-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
         <span id="study-remaining-count" className="study-remaining-badge" role="status">{session.remaining} remaining {session.historical && '· History'}</span>
-      </summary>
+    </div>
+    <div id="study-classification-panel" hidden={!expanded}>
       {complete ? <dl>
         {rows.map(([label, selected]) => <div key={label}><dt>{label}</dt><dd>{selected}</dd></div>)}
         <div><dt>{bg ? 'Подредба' : 'Sort by'}</dt><dd>{names[sorting.field]} · {directionName(sorting.direction)}</dd></div>
@@ -137,7 +138,7 @@ export default function StudyClassification({ session, busy, apply, restart }: {
           <button className="primary" disabled={!edited} onClick={() => apply(draft, () => setEdited(undefined))}>{bg ? 'Приложи' : 'Apply'}</button>
         </div>
       </fieldset>}
-    </details>
+    </div>
     {complete && <div className="row">
       <button className="primary" disabled={busy} onClick={restart}>{bg ? 'Започни отначало' : 'Restart Session'}</button>
     </div>}
