@@ -1,0 +1,74 @@
+# Study Screen — UX Reorganization
+
+Status: Planned (0/23 complete)
+
+Branch: `feature/study-screen-ux-reorganization`
+
+## Objective
+
+Prioritize the question and answer, group controls by scope, and reduce vertical overhead while preserving TV usability.
+
+## Constraints
+
+- No API, database, business logic, permission or dependency changes.
+- Preserve existing functionality and applied filter semantics.
+- Separate commits for implementation tasks where practical; update task status with evidence.
+- No merge or deployment before final Owner approval.
+- Section names are structural, not additional visible labels.
+
+## Target layout
+
+```text
+Session toolbar (right aligned)
+Deck title
+[Filters and sorting (37 of 37)] [35 remaining]
+Expanded filter settings (when open, full width)
+-----------------------------------------------
+[Delete]                               [Repeat]
+Question
+Answer
+Card metadata
+Prev                                       Next
+```
+
+## Stage 1 — Structure and visual hierarchy
+
+- [ ] **UX-01** — Separate Session Controls, Deck Context and Card Content; controls belong to their respective scope.
+- [ ] **UX-02** — Move deck title above filters and progress; visible regardless of filter expansion.
+- [ ] **UX-03** — Add a subtle horizontal divider between deck context and card content.
+
+## Stage 2 — Filters and progress
+
+- [ ] **UX-04** — Make collapsed Filters and sorting control compact, with icon, applied count and expansion indicator.
+- [ ] **UX-05** — Expand filter settings to full available width; preserve all filters, sorting, Apply, Cancel and Clear All.
+- [ ] **UX-06** — Place Remaining badge beside filters; both counts stay visible and retain existing update semantics.
+
+## Stage 3 — Card controls
+
+- [ ] **UX-07** — Move Delete to the left of card actions; preserve danger styling, confirmation and Owner/Collaborator permissions.
+- [ ] **UX-08** — Group Delete on the left and Repeat on the right immediately above the question.
+- [ ] **UX-09** — Keep general toolbar right-aligned and compact: font size, language, Refresh, Timer, Fullscreen and Pause/Exit.
+
+## Stage 4 — Consistency and compatibility
+
+- [ ] **UX-10** — Optimize spacing without unnecessary vertical gaps.
+- [ ] **UX-11** — Verify contrast and readability in Light and Dark themes.
+- [ ] **UX-12** — Ensure responsive layout without horizontal overflow or overlap.
+- [ ] **UX-13** — Preserve TV remote navigation and visible focus.
+- [ ] **UX-14** — Ensure logical tab order, accessible names and status announcements.
+- [ ] **UX-15** — Verify English and Bulgarian layouts.
+- [ ] **UX-16** — Verify Active, Complete, History and empty filtered result states.
+
+## Stage 5 — Verification and release
+
+- [ ] **UX-17** — Update affected automated tests.
+- [ ] **UX-18** — Run unit and integration tests.
+- [ ] **UX-19** — Run Playwright tests.
+- [ ] **UX-20** — Visually verify desktop, mobile and TV.
+- [ ] **UX-21** — Regression-check filtering, sorting and study session behavior.
+- [ ] **UX-22** — Obtain final Owner approval.
+- [ ] **UX-23** — Merge and deploy only after approval; perform production smoke test.
+
+## Tracking
+
+Mark tasks complete only after their acceptance criteria are met. Record commit references and verification results. Physical TV checks require access to the device; do not mark them complete based solely on browser emulation.
