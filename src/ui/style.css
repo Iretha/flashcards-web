@@ -263,7 +263,11 @@ progress { display: block; width: 100%; accent-color: var(--accent); }
 .study-toolbar button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; padding: .55rem .8rem; font-size: .95rem; }
 .toolbar-dot { color: var(--muted); font-size: 1.5rem; padding: 0 .15rem; }
 .toolbar-separator { align-self: center; height: 1.75rem; border-left: 1px solid var(--muted); margin: 0 .3rem; }
-.study-toolbar .study-delete { border-color: var(--danger); }
+.study-card-actions { display: flex; align-items: center; justify-content: flex-start; gap: .5rem; }
+.study-card-actions .study-delete { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; padding: .55rem .8rem; font-size: .95rem; border-color: var(--danger); }
+.study-card-actions .study-sidebar-tooltip { top: calc(100% + 10px); left: 0; right: auto; transform: none; z-index: 20; }
+.study-card-actions button:hover > .study-sidebar-tooltip,
+.study-card-actions button:focus-visible > .study-sidebar-tooltip { visibility: visible; }
 .study-toolbar .study-sidebar-tooltip { top: calc(100% + 10px); left: 50%; right: auto; transform: translateX(-50%); z-index: 20; }
 .study-toolbar button:hover > .study-sidebar-tooltip,
 .study-toolbar button:focus-visible > .study-sidebar-tooltip { visibility: visible; }
