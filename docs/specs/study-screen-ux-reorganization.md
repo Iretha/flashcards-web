@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: Planned (0/23 complete)
+Status: In progress (0/23 fully accepted; UX-01 structural implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -34,6 +34,9 @@ Prev                                       Next
 ## Stage 1 — Structure and visual hierarchy
 
 - [ ] **UX-01** — Separate Session Controls, Deck Context and Card Content; controls belong to their respective scope.
+  - Structural implementation: `e824ed41cc5d570243dfa59106535530d7466117`.
+  - Verified by source readback and reversible wrapper-only change check. Containers use `display: contents` to preserve existing layout until later tasks.
+  - Pending acceptance: Delete and Repeat remain in their original positions until UX-07/08; runtime/build and visual checks not executed. Do not count as fully accepted yet.
 - [ ] **UX-02** — Move deck title above filters and progress; visible regardless of filter expansion.
 - [ ] **UX-03** — Add a subtle horizontal divider between deck context and card content.
 
