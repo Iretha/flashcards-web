@@ -472,3 +472,25 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 @media (max-width: 760px) {
   .classification-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Study layout: contain intrinsic widths without hiding overflowing content. */
+.study :is(.study-toolbar, .answer-size-sidebar, .language-controls, .study-card-actions,
+  .study-navigation, .study-navigation-next, .answer-panel, .markdown-table, .code-frame,
+  .classification-grid, .classification-filter, .classification-settings) {
+  min-width: 0;
+  max-width: 100%;
+}
+.study :is(.answer-size-sidebar, .study-card-actions, .study-navigation-next) { flex-wrap: wrap; }
+.study .classification-settings :is(.row, .between) { margin-inline: 0; }
+.study .classification-settings :is(button, select, label) { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.study .classification-filter .check > input { flex-shrink: 0; }
+.study .answer-panel > summary .ai-providers { max-width: 100%; }
+@media (max-width: 780px) {
+  .study .study-toolbar { width: 100%; position: relative; }
+  .study .study-toolbar button { position: static; }
+  .study .study-toolbar .study-sidebar-tooltip {
+    top: calc(100% + 6px); left: auto; right: 0; transform: none; max-width: 100%;
+  }
+  .study .answer-panel > summary .ai-providers { float: none; display: flex; justify-content: flex-end; }
+  .study .toolbar-dot { display: none; }
+}
