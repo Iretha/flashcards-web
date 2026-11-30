@@ -77,7 +77,7 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   await expect(stage.locator('.study-classification-trigger')).toHaveAttribute('aria-controls', 'study-classification-panel');
   await expect(answer.locator(':scope > summary')).toHaveAttribute('aria-controls', 'study-answer');
   await expect(answer).toHaveJSProperty('open', false);
-  const autoShow = stage.getByRole('switch', { name: 'Auto-show answer', exact: true });
+  const autoShow = stage.getByRole('switch', { name: 'Show answer', exact: true });
   await expect(autoShow).not.toBeChecked();
   await autoShow.check();
   await expect(answer).toHaveJSProperty('open', true);
