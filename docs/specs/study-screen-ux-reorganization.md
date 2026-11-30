@@ -135,3 +135,7 @@ Mark tasks complete only after their acceptance criteria are met. Record commit 
 ## In-study answer visibility preference
 
 - Implementation committed; acceptance pending. Show answer beside Repeat shares the existing persisted `answersOpen` setting with Start/Resume. Explicit changes update the current answer and clear prior per-card overrides; manual disclosure retains existing per-card history behavior. Enabling cancels the timer; disabling starts a new countdown if enabled. Completed sessions remain read-only. No schema migration. Playwright assertions added for toggle and manual disclosure; runtime tests not executed.
+
+## Light-mode color refinement
+
+Soften the focused study container outline (#dce2eb), Answer header border (#b5c0d0), metadata border (#cdd5e0) and metadata text (#606c80). Preserve the existing high-contrast focus indicators on interactive descendants, navigation controls, accent and dark theme. Visual and accessibility acceptance pending browser/TV verification.
