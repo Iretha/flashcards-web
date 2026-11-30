@@ -188,7 +188,7 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   await page.getByRole('checkbox', { name: 'Enable timer' }).uncheck();
   await page.getByRole('button', { name: 'Start studying', exact: true }).click();
   await panel.locator('.study-classification-trigger').click();
-  const topics = panel.locator('summary').filter({ hasText: /All topics|No Topics/ });
+  const topics = panel.locator('summary[aria-label^="Topics:"]');
   await topics.click();
   const noTopics = panel.getByRole('checkbox', { name: 'No Topics', exact: true });
   await noTopics.check();
