@@ -38,9 +38,11 @@ test('study deletion requires confirmation and owner or collaborator access', as
 
     await start(page);
     const toolbar = page.getByRole('group', { name: 'Study controls', exact: true });
-    const remove = toolbar.getByRole('button', { name: 'Delete question', exact: true });
-    await expect(toolbar.locator('button').first()).toHaveAttribute('aria-label', 'Delete question');
-    await expect(toolbar.locator('.toolbar-separator')).toBeVisible();
+    const actions = page.locator('.study-card-actions');
+    const remove = actions.getByRole('button', { name: 'Delete question', exact: true });
+    await expect(toolbar.getByRole('button', { name: 'Delete question' })).toHaveCount(0);
+    await expect(actions.locator('button').first()).toHaveAttribute('aria-label', 'Delete question');
+    await expect(actions.getByRole('switch', { name: 'Repeat' })).toBeVisible();
     page.once('dialog', async dialog => { expect(dialog.message()).toContain('cannot be undone'); await dialog.dismiss(); });
     await remove.click();
     await expect(page.locator('.study-question')).toContainText('Delete first?');
