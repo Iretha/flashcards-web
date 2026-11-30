@@ -114,6 +114,8 @@ Prev                                       Next
   - Updated existing Playwright study and deletion assertions for new structural groups, divider, accessible filter name, distinct applied/remaining counters, Answer ARIA reference, card-scoped Delete/Repeat and navigation locator. Existing permission, confirmation, filter draft, conflict, restart and history assertions retained. Source readback passed; no production code changed.
   - Pending test execution in UX-18/19; no claim of passing runtime tests or complete coverage of all visual states.
 - [ ] **UX-18** — Run unit and integration tests.
+  - Blocked: package.json requires Node >=24 and defines `npm test` as `vitest run`. Available execution environment has Node 22.16.0 / npm 10.9.2; repository checkout via git ls-remote failed (Could not resolve host: github.com). GitHub Actions branch query returned zero runs. No unit/integration tests executed; no pass/fail count available.
+  - Resume on a Node 24+ checkout of this branch: `npm ci` then `npm test`; record actual exit code and test totals before acceptance. UX-19 not started.
 - [ ] **UX-19** — Run Playwright tests.
 - [ ] **UX-20** — Visually verify desktop, mobile and TV.
 - [ ] **UX-21** — Regression-check filtering, sorting and study session behavior.
