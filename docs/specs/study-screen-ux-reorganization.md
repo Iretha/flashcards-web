@@ -118,6 +118,7 @@ Prev                                       Next
   - Resume on a Node 24+ checkout of this branch: `npm ci` then `npm test`; record actual exit code and test totals before acceptance. UX-19 not started.
 - [ ] **UX-19** — Run Playwright tests.
 - [ ] **UX-20** — Visually verify desktop, mobile and TV.
+  - Owner screenshot review identified vertically centered sorting buttons and uneven filter disclosure heights. Follow-up fixes: `f1a67d9176f57fe843966ea4229c398e3511fbf3`, `7e8e5995966cea0d1af73c7350eff439c71a6bd4`. Scoped sort row bottom alignment, shared control sizing and spacing, equal-height filter summaries using subgrid with flex fallback. Source readback passed; rendered alignment, expanded filters and TV compatibility still require verification. No test execution or deployment.
 - [ ] **UX-21** — Regression-check filtering, sorting and study session behavior.
 - [ ] **UX-22** — Obtain final Owner approval.
 - [ ] **UX-23** — Merge and deploy only after approval; perform production smoke test.
