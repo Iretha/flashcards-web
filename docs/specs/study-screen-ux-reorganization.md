@@ -139,3 +139,5 @@ Mark tasks complete only after their acceptance criteria are met. Record commit 
 ## Light-mode color refinement
 
 Soften the focused study container outline (#dce2eb), Answer header border (#b5c0d0), metadata border (#cdd5e0) and metadata text (#606c80). Preserve the existing high-contrast focus indicators on interactive descendants, navigation controls, accent and dark theme. Visual and accessibility acceptance pending browser/TV verification.
+
+Dark-mode counterpart: soften the focused study container outline (#343e56), Answer header border (#596680), metadata border (#46516a) and metadata text (#aab6ce). Interactive focus indicators remain unchanged. Browser and TV acceptance pending.
