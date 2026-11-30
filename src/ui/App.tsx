@@ -485,7 +485,7 @@ export default function App() {
                 <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Refresh for latest version</span>
               </button>
               <span className="toolbar-dot" aria-hidden="true">·</span>
-              {deadline !== null && deadline !== undefined && <span className="timer" aria-label="Seconds remaining">{Math.max(0, Math.ceil((deadline - now) / 1000))}s</span>}
+              {deadline !== null && deadline !== undefined && <span className="timer" role="timer" aria-label="Seconds remaining">{Math.max(0, Math.ceil((deadline - now) / 1000))}s</span>}
               {session.paused && <button disabled={busy} onClick={() => studyAction('resume')}>Resume timer<span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Resume timer</span></button>}
               {document.fullscreenEnabled && <button aria-label="Toggle fullscreen" onClick={() => void run(async () => {
                 if (document.fullscreenElement) await document.exitFullscreen();
@@ -544,7 +544,7 @@ export default function App() {
           </div>
           {selectedLanguage.fallback && <p className="muted study-note" role="status">{session.language.toUpperCase()} unavailable — showing {selectedLanguage.language.toUpperCase()}</p>}
           <details className="answer-panel" open={answerVisible}>
-            <summary aria-disabled={busy || complete} onClick={event => { event.preventDefault(); if (!busy && !complete) toggleStudyAnswer(); }}>Answer <AskChatGpt question={selectedLanguage.translation?.question ?? ''} language={session.language} instructions={effectiveInstructions(home.decks.find(deck => deck.id === activeCard.deck_id) ?? {}, session.language)} /></summary>
+            <summary aria-controls="study-answer" aria-disabled={busy || complete} onClick={event => { event.preventDefault(); if (!busy && !complete) toggleStudyAnswer(); }}>Answer <AskChatGpt question={selectedLanguage.translation?.question ?? ''} language={session.language} instructions={effectiveInstructions(home.decks.find(deck => deck.id === activeCard.deck_id) ?? {}, session.language)} /></summary>
             <div id="study-answer" className="answer markdown" lang={selectedLanguage.language}>{selectedLanguage.translation && !selectedLanguage.translation.answer.trim() ? <span>—</span> : <MarkdownContent>{selectedLanguage.translation?.answer}</MarkdownContent>}
               {activeCard.classificationMetadata?.answerReferences?.length ? <details><summary>Answer references</summary>{activeCard.classificationMetadata.answerReferences.map((reference, index) => <p key={index}><a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title}</a></p>)}</details> : null}
             </div>
