@@ -613,3 +613,20 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 }
 .study-active .study-card-content > .study-card-actions { margin-block-start: 0; }
 .study-active .study-card-content > .study-question-row { margin-block-start: .1rem; }
+
+/* Distinguish deck context from the minimal session toolbar. */
+.study .study-toolbar { border-bottom: 0; }
+.study .study-context-divider { display: none; }
+.study .study-classification-header {
+  background: var(--surface-raised);
+  border-radius: .65rem;
+  padding: .5rem .75rem;
+  margin-block: .35rem;
+}
+.study .study-deck-info { flex: 1 1 16rem; min-width: 0; }
+.study .study-deck-info > .study-deck-title { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.study .study-remaining-text { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; font-variant-numeric: tabular-nums; margin-top: .15rem; }
+.study .study-classification-header > .study-classification-trigger { background: transparent; border-color: transparent; }
+.study .study-classification-header > .study-classification-trigger:hover { background: var(--control); }
+.study .study-classification-header > .study-classification-trigger[aria-expanded=true] { border-color: var(--toggle-border); }
+.study-active .study-card-content > .study-card-actions { margin-block-start: .35rem; }
