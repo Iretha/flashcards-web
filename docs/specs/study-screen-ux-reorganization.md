@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-13 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-14 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -95,6 +95,9 @@ Prev                                       Next
   - CSS-only: consistent 3px theme focus outline on study interactive controls, including programmatic focus; visible Repeat track outline replaces invisible input outline; scroll margin for focused controls. Source readback passed; App.tsx unchanged, spatial moveFocus and keyboard dispatch retained.
   - Pending browser keyboard navigation, focus visibility/clipping and physical TV remote acceptance. No runtime tests executed.
 - [ ] **UX-14** — Ensure logical tab order, accessible names and status announcements.
+  - Implementation: `37980f4cf2ba675aa940a8992806066b9f15cbf5`, `8a44e9b96fb73c231c16b6dceb58a2d1d0cb2bee`.
+  - Source readback confirms stable localized filter disclosure name, counts linked as descriptions and retained as polite status regions, named filter fieldset, timer role (no per-second live announcements), and Answer controls reference. Existing native tab order, labels, handlers and conditional controls retained; no positive tabindex added.
+  - Pending browser tab traversal, accessibility tree and screen reader announcement checks, including nested AI provider links in Answer summary; no runtime accessibility acceptance yet.
 - [ ] **UX-15** — Verify English and Bulgarian layouts.
 - [ ] **UX-16** — Verify Active, Complete, History and empty filtered result states.
 
