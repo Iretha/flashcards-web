@@ -68,7 +68,7 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   await expect(stage.locator('.study-deck-info > .study-deck-title + #study-remaining-count')).toBeVisible();
   await expect(stage.locator('#study-remaining-count')).toHaveAttribute('role', 'status');
   await expect(stage.locator('.study-deck-context .study-note')).toBeVisible();
-  await expect(stage.locator('.study-context-divider')).toBeVisible();
+  await expect(stage.locator('.study-context-divider')).toBeHidden();
   await expect(stage.locator('.study-card-content .study-card-actions').getByRole('switch', { name: 'Repeat' })).toBeVisible();
   await expect(stage.locator('.study-classification-trigger')).toHaveAccessibleName('Filters and sorting');
   await expect(stage.locator('#study-remaining-count')).toContainText('remaining');
@@ -76,6 +76,15 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   await expect(stage.locator('.study-classification-header .study-deck-title')).toBeVisible();
   await expect(stage.locator('.study-classification-trigger')).toHaveAttribute('aria-controls', 'study-classification-panel');
   await expect(answer.locator(':scope > summary')).toHaveAttribute('aria-controls', 'study-answer');
+  await expect(answer).toHaveJSProperty('open', false);
+  const autoShow = stage.getByRole('switch', { name: 'Auto-show answer', exact: true });
+  await expect(autoShow).not.toBeChecked();
+  await autoShow.check();
+  await expect(answer).toHaveJSProperty('open', true);
+  await answer.locator(':scope > summary').click();
+  await expect(answer).toHaveJSProperty('open', false);
+  await expect(autoShow).toBeChecked();
+  await autoShow.uncheck();
   await expect(answer).toHaveJSProperty('open', false);
   for (const name of ['Learned', 'Explain Simply', 'Detailed Explanation', 'More Details', 'Example']) {
     await expect(stage.getByRole('button', { name, exact: true })).toHaveCount(0);
