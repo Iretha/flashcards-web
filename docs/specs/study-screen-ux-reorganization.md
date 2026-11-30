@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-12 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-13 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -91,6 +91,9 @@ Prev                                       Next
   - CSS-only responsive safeguards: constrain intrinsic widths, wrap card/size/navigation groups, normalize filter row margins, retain local table/code scrolling, and at <=780px use full-width toolbar, toolbar-relative tooltips, non-floating AI provider row and hide decorative toolbar dots. Existing <=760px single-column filter grid retained. Source readback passed; App.tsx unchanged.
   - Pending build and browser viewport/overflow/overlap measurements (including tooltip and expanded filter states), desktop/mobile/TV visual acceptance. No claim of verified absence of overflow yet.
 - [ ] **UX-13** — Preserve TV remote navigation and visible focus.
+  - Implementation: `d6beefa52fcf55f178aed5ff519beda51a144b32`.
+  - CSS-only: consistent 3px theme focus outline on study interactive controls, including programmatic focus; visible Repeat track outline replaces invisible input outline; scroll margin for focused controls. Source readback passed; App.tsx unchanged, spatial moveFocus and keyboard dispatch retained.
+  - Pending browser keyboard navigation, focus visibility/clipping and physical TV remote acceptance. No runtime tests executed.
 - [ ] **UX-14** — Ensure logical tab order, accessible names and status announcements.
 - [ ] **UX-15** — Verify English and Bulgarian layouts.
 - [ ] **UX-16** — Verify Active, Complete, History and empty filtered result states.
