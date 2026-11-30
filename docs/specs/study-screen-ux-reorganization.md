@@ -149,3 +149,7 @@ Owner selected Neutral Graphite: background #ededed, surface #f8f8f8, raised sur
 ## Airy light theme refinement
 
 Owner selected Airy instead of Neutral Graphite: background #f5f5f5, surface #ffffff, raised surface #f3f3f3, controls #eeeeee, accent #303030. Keep neutral text, focus and semantic colors; dark theme unchanged. Visual and runtime acceptance pending.
+
+## Airy component refinement
+
+Owner approved lighter decorative borders (#e5e5e5), near-white controls (#f7f7f7), raised surfaces (#fafafa), medium-weight buttons/labels (500), headings (600), and softer active controls (gray fill, dark text, distinct border). Retain stronger input borders, visible focus, and checked-state cues; scope to light theme only. Browser/TV and accessibility acceptance pending.
