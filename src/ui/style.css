@@ -737,3 +737,26 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 :root:not([data-theme="light"]) .answer-toggle > input:focus-visible + .answer-toggle-track,
 :root:not([data-theme="light"]) .study .answer-toggle > input:focus + .answer-toggle-track,
 :root:not([data-theme="light"]) .question-source-link:focus-visible { outline-color: var(--focus); }
+
+/* Quiet delete affordance; reveal destructive intent on interaction. */
+:root[data-theme="light"] {
+  --study-delete-idle: #666666;
+  --study-delete-active: #a32335;
+  --study-delete-hover: #fbe8ec;
+}
+:root:not([data-theme="light"]) {
+  --study-delete-idle: #929bb2;
+  --study-delete-active: #ff929c;
+  --study-delete-hover: #352637;
+}
+.study .study-card-actions .study-delete {
+  color: var(--study-delete-idle);
+}
+.study .study-card-actions .study-delete:not(:disabled):is(:hover, :focus) {
+  color: var(--study-delete-active);
+  background: var(--study-delete-hover);
+  border-color: transparent;
+}
+.study .study-card-actions .study-delete:focus {
+  outline-color: var(--focus);
+}
