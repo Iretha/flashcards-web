@@ -118,6 +118,13 @@ progress { display: block; width: 100%; accent-color: var(--accent); }
 .error { color: var(--error-text); background: var(--error-background); padding: .9rem; border-radius: .5rem; margin-bottom: 1rem; }
 .study { min-height: 64vh; padding: clamp(1rem, 4vw, 3rem); }
 .study:fullscreen { background: var(--surface); overflow: auto; }
+/* Keep study controls distinguishable in both themes without strengthening decorative dividers. */
+.study { --study-control-border: var(--toggle-border); }
+.study :is(button, summary, select, input:not([type=checkbox])) { border-color: var(--study-control-border); }
+.study button.danger { border-color: var(--danger); }
+.study button:is(.primary, [aria-pressed=true], [aria-expanded=true]) { border-color: var(--accent); }
+.study .question-source-link:hover { background: var(--control); }
+.study .ask-chatgpt:hover { background: var(--surface-raised); }
 .study h1 { font-size: clamp(1.85rem, 5vw, 4.4rem); line-height: 1.18; font-weight: 730; }
 .study-question-row { display: flex; align-items: baseline; gap: .5rem; }
 .study-question-row > .study-question { min-width: 0; flex: 1; }
