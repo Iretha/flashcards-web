@@ -16,7 +16,7 @@ interface SessionRow {
   selected_deck_ids: string; ordering_mode: Settings['order']; timer_enabled: number;
   timer_seconds: number; session_state: string;
 }
-const actions = ['show', 'learn', 'repeat', 'next', 'previous', 'forward', 'timeout', 'pause', 'resume', 'language'];
+const actions = ['show', 'learn', 'repeat', 'next', 'previous', 'forward', 'timeout', 'pause', 'resume', 'language', 'answersOpen'];
 
 function settings(input: Record<string, unknown>): Settings {
   check(input.order === 'SEQUENTIAL' || input.order === 'RANDOM', 'Choose an ordering mode.');
@@ -126,7 +126,7 @@ export async function studyView(db: D1Database, user: string) {
   const language = reconcileLanguage(state.language ?? defaults.language, availableLanguages);
   const status = row.status === 'ACTIVE' && !state.cycles ? 'INVALIDATED' as const : row.status;
   check(await sessionSourceToken(db, row) === token, 'The deck or session changed. Reload and try again.', 409);
-  if (status === 'INVALIDATED') return { ...projection, id: row.id, version: row.version, status, card: null, remaining: 0, historical: false, hasPrevious: false, revealed: false, deadline: null, paused: false, seconds: row.timer_seconds, deckIds, language, availableLanguages, repeat: false };
+  if (status === 'INVALIDATED') return { ...projection, id: row.id, version: row.version, status, card: null, remaining: 0, historical: false, hasPrevious: false, answersOpen: false, revealed: false, deadline: null, paused: false, seconds: row.timer_seconds, deckIds, language, availableLanguages, repeat: false };
   const accessibleIds = new Set(cards.map(card => card.id));
   const historical = state.current !== null && (status === 'COMPLETE' || state.cycles?.live?.frontier === null || state.cursor < state.history.length - 1);
   const id = state.history[state.cursor];
@@ -137,6 +137,7 @@ export async function studyView(db: D1Database, user: string) {
     repeat: state.cycles?.repeat.includes(id) ?? false,
     remaining: projection.remainingInCycle, historical,
     hasPrevious: state.history.some((id, index) => index !== state.cursor && accessibleIds.has(id)),
+    answersOpen: state.answersOpen ?? false,
     revealed: historical ? Boolean(state.historyRevealed) : state.revealed,
     deadline: state.deadline, paused: state.remainingMs !== null, seconds: row.timer_seconds, deckIds,
     language, availableLanguages,
@@ -229,14 +230,17 @@ export async function act(db: D1Database, user: User, input: Record<string, unkn
   const { state, outcome, shown } = advance(previous, {
     ...defaults, order: row.ordering_mode, timer: Boolean(row.timer_enabled), seconds: row.timer_seconds,
   }, replaced && navigation ? 'language' : action, now);
-  if (action === 'resume' && input.answersOpen !== undefined) {
+  if (action === 'answersOpen' || (action === 'resume' && input.answersOpen !== undefined)) {
     check(typeof input.answersOpen === 'boolean', 'Invalid answer visibility setting.');
-    if (input.answersOpen !== (previous.answersOpen ?? false)) {
+    if (action === 'answersOpen' || input.answersOpen !== (previous.answersOpen ?? false)) {
       state.answersOpen = input.answersOpen;
       state.answerOverrides = {};
       state.revealed = input.answersOpen;
       state.historyRevealed = input.answersOpen;
       if (input.answersOpen) { state.deadline = null; state.remainingMs = null; }
+      else if (action === 'answersOpen' && row.timer_enabled && state.current && !state.cycles?.complete) {
+        state.deadline = now + row.timer_seconds * 1000; state.remainingMs = null;
+      }
     }
   }
   const available = await sessionLanguages(db, user.id, JSON.parse(row.selected_deck_ids));
@@ -260,7 +264,7 @@ export async function act(db: D1Database, user: User, input: Record<string, unkn
   const batch = [db.prepare(`UPDATE study_sessions SET session_state = ?, current_card_id = ?, status = ?,
     version = version + 1, mutation = ?, updated_at = ? WHERE user_id = ? AND id = ? AND version = ? AND status = ? AND (${sourceSql})=?`)
     .bind(encoded, state.current, state.cycles?.complete ? 'COMPLETE' : 'ACTIVE', mutation, now, user.id, row.id, row.version, row.status, ...sourceBindings(row), scope.token)];
-  if (action === 'resume' && typeof input.answersOpen === 'boolean') batch.push(db.prepare(`UPDATE users SET settings = json_set(settings, '$.answersOpen', json(?))
+  if ((action === 'resume' || action === 'answersOpen') && typeof input.answersOpen === 'boolean') batch.push(db.prepare(`UPDATE users SET settings = json_set(settings, '$.answersOpen', json(?))
     WHERE id = ? AND EXISTS (SELECT 1 FROM study_sessions WHERE user_id = ? AND mutation = ?)`)
     .bind(JSON.stringify(input.answersOpen), user.id, user.id, mutation));
   if (previous.current && outcome && outcome !== 'NEXT') batch.push(event(db, user.id, mutation, previous.current, outcome, now));

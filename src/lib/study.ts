@@ -24,7 +24,7 @@ export interface StudyState {
   language?: Language;
   historyRevealed?: boolean;
 }
-export type StudyAction = 'show' | 'learn' | 'repeat' | 'next' | 'previous' | 'forward' | 'timeout' | 'pause' | 'resume' | 'language';
+export type StudyAction = 'show' | 'learn' | 'repeat' | 'next' | 'previous' | 'forward' | 'timeout' | 'pause' | 'resume' | 'language' | 'answersOpen';
 export type Outcome = 'LEARNED' | 'REPEAT' | 'TIMEOUT' | 'NEXT';
 
 export function startStudy(queue: QueueCard[], settings: Settings, now: number, random = Math.random) {

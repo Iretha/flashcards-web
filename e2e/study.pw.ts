@@ -61,6 +61,30 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   const stage = page.locator('.study-active');
   await expect(stage.getByText('Implement a counter.', { exact: true })).toBeVisible();
   const answer = stage.locator('.answer-panel');
+  await expect(stage.locator('.study-session-controls .study-toolbar')).toBeVisible();
+  await expect(stage.locator('.study-toolbar > [role=group]')).toHaveCount(3);
+  await expect(stage.locator('.study-toolbar > [role=group]').first()).toHaveAttribute('aria-label', 'Study language');
+  await expect(stage.locator('.study-toolbar > [role=group]').last()).toHaveAttribute('aria-label', 'Session actions');
+  await expect(stage.locator('.study-deck-info > .study-deck-title + #study-remaining-count')).toBeVisible();
+  await expect(stage.locator('#study-remaining-count')).toHaveAttribute('role', 'status');
+  await expect(stage.locator('.study-deck-context .study-note')).toBeVisible();
+  await expect(stage.locator('.study-context-divider')).toBeHidden();
+  await expect(stage.locator('.study-card-content .study-card-actions').getByRole('switch', { name: 'Repeat' })).toBeVisible();
+  await expect(stage.locator('.study-classification-trigger')).toHaveAccessibleName('Filters and sorting');
+  await expect(stage.locator('#study-remaining-count')).toContainText('remaining');
+  await expect(stage.locator('.study-classification-trigger #study-remaining-count')).toHaveCount(0);
+  await expect(stage.locator('.study-classification-header .study-deck-title')).toBeVisible();
+  await expect(stage.locator('.study-classification-trigger')).toHaveAttribute('aria-controls', 'study-classification-panel');
+  await expect(answer.locator(':scope > summary')).toHaveAttribute('aria-controls', 'study-answer');
+  await expect(answer).toHaveJSProperty('open', false);
+  const autoShow = stage.getByRole('switch', { name: 'Show answer', exact: true });
+  await expect(autoShow).not.toBeChecked();
+  await autoShow.check();
+  await expect(answer).toHaveJSProperty('open', true);
+  await answer.locator(':scope > summary').click();
+  await expect(answer).toHaveJSProperty('open', false);
+  await expect(autoShow).toBeChecked();
+  await autoShow.uncheck();
   await expect(answer).toHaveJSProperty('open', false);
   for (const name of ['Learned', 'Explain Simply', 'Detailed Explanation', 'More Details', 'Example']) {
     await expect(stage.getByRole('button', { name, exact: true })).toHaveCount(0);
@@ -95,7 +119,7 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   await expect(stage.getByText('Implement a counter.', { exact: true })).toBeVisible();
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  const controls = await stage.locator('.actions').evaluate(element => [...element.children].map(child => child.getBoundingClientRect().top));
+  const controls = await stage.locator('.study-navigation').evaluate(element => [...element.children].map(child => child.getBoundingClientRect().top));
   expect(Math.max(...controls) - Math.min(...controls)).toBeLessThan(20);
   for (const width of [375, 320]) {
     await page.setViewportSize({ width, height: 800 });
@@ -180,8 +204,8 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   await page.getByRole('checkbox', { name: /V3 mixed deck/ }).check();
   await page.getByRole('checkbox', { name: 'Enable timer' }).uncheck();
   await page.getByRole('button', { name: 'Start studying', exact: true }).click();
-  await panel.getByText('Filters and sorting', { exact: true }).click();
-  const topics = panel.locator('summary').filter({ hasText: /All topics|No Topics/ });
+  await panel.locator('.study-classification-trigger').click();
+  const topics = panel.locator('summary[aria-label^="Topics:"]');
   await topics.click();
   const noTopics = panel.getByRole('checkbox', { name: 'No Topics', exact: true });
   await noTopics.check();
@@ -192,7 +216,7 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   await expect(noTopics).toBeHidden();
   await panel.getByLabel('Sort by').selectOption('priority');
   await panel.getByLabel('Direction').selectOption('desc');
-  await expect(panel.getByRole('status')).toHaveText('Applied: 2 of 2 cards');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(2/2)');
   await panel.getByRole('button', { name: 'Cancel changes' }).click();
   await expect(panel.getByLabel('Sort by')).toHaveValue('default');
   await topics.click();
@@ -208,16 +232,16 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   await expect(page.getByRole('alert')).toContainText('The session changed');
   await expect(apply).toBeEnabled();
   await expect(noTopics).toBeChecked();
-  await expect(panel.getByRole('status')).toHaveText('Applied: 2 of 2 cards');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(2/2)');
   await apply.click();
-  await expect(panel.getByRole('status')).toHaveText('Applied: 1 of 2 cards');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(1/2)');
   await expect(page.getByText('What is atomicity?', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Session complete' })).toBeVisible();
   await expect(panel.getByRole('button', { name: 'Apply', exact: true })).toHaveCount(0);
   await panel.getByRole('button', { name: 'Restart Session' }).click();
   await expect(page.getByRole('heading', { name: 'Session complete' })).toHaveCount(0);
-  await expect(panel.getByRole('status')).toHaveText('Applied: 1 of 2 cards');
+  await expect(panel.locator('#study-filter-count')).toHaveText('(1/2)');
 
   const current = await (await page.request.get('/api/study')).json();
   const configured = await page.request.post('/api/study/configure', {
@@ -230,7 +254,7 @@ test('keeps Study filters and sorting in a draft and restarts completed settings
   expect(configured.ok()).toBe(true);
   await page.reload();
   await page.getByRole('button', { name: 'Resume session' }).click();
-  await panel.getByText('Filters and sorting', { exact: true }).click();
+  await panel.locator('.study-classification-trigger').click();
   await panel.locator('summary').filter({ hasText: 'ARCHIVED' }).click();
   const remove = panel.getByRole('button', { name: 'Remove ARCHIVED', exact: true });
   await remove.press('Enter');

@@ -178,6 +178,7 @@ export default function App() {
     const next = await api<Session>('study/action', { action, id: current.id, version: current.version, ...values });
     setSession(next);
     if (action === 'language') setSettings(previous => ({ ...previous, language: next.language }));
+    if (action === 'answersOpen' || action === 'resume') setSettings(previous => ({ ...previous, answersOpen: next.answersOpen }));
     setNow(Date.now());
     if (next.status !== 'ACTIVE') await reload();
     return next;
@@ -296,7 +297,7 @@ export default function App() {
   const activeCard = session?.card;
   const complete = session?.status === 'COMPLETE';
   const studyClassification = session?.applied && <StudyClassification key={session.id}
-    session={{ ...session, applied: session.applied }} busy={busy}
+    session={{ ...session, applied: session.applied }} busy={busy} deckTitle={activeCard?.title}
     apply={(draft, applied) => void run(async () => {
       setSession(await configureStudy({ id: session.id, version: session.version, ...draft }));
       setNow(Date.now());
@@ -452,22 +453,13 @@ export default function App() {
         style={{ '--answer-scale': answerSize / 100 } as CSSProperties}>
         {complete && <h1>Session complete</h1>}
         {activeCard && session ? <>
+          <div className="study-session-controls" style={{ display: 'contents' }}>
           <div className="between" style={{ justifyContent: 'flex-end' }}>
             <div className="study-toolbar" role="group" aria-label="Study controls">
-              {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit && <>
-                <button type="button" className="danger study-delete" aria-label="Delete question" disabled={busy} onClick={() => {
-                  if (!window.confirm('Permanently delete this question and all its translations from the deck? This cannot be undone.')) return;
-                  void run(async () => {
-                    await api('card', { deck: activeCard.deck_id, id: activeCard.id, method: 'delete' });
-                    await reload();
-                    setNow(Date.now());
-                  });
-                }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>
-                  <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Delete question</span>
-                </button>
-                <span className="toolbar-separator" aria-hidden="true" />
-              </>}
+              <div className="row language-controls" role="group" aria-label="Study language">
+                {primaryLanguageFirst(session.availableLanguages, session.card?.primaryLanguage).map(language => <button key={language} disabled={busy || complete} aria-pressed={session.language === language}
+                  onClick={() => studyAction('language', { language })}>{language.toUpperCase()}<span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">{language.toUpperCase()}</span></button>)}
+              </div>
           <div className="answer-size-sidebar" role="group" aria-label={sizeLabels.group}>
             {[
               { text: 'A−', label: sizeLabels.decrease, disabled: answerSize === minAnswerSize,
@@ -482,12 +474,7 @@ export default function App() {
               <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">{label}</span>
             </button>)}
           </div>
-              <span className="toolbar-dot" aria-hidden="true">·</span>
-              <div className="row language-controls" role="group" aria-label="Study language">
-                {primaryLanguageFirst(session.availableLanguages, session.card?.primaryLanguage).map(language => <button key={language} disabled={busy || complete} aria-pressed={session.language === language}
-                  onClick={() => studyAction('language', { language })}>{language.toUpperCase()}<span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">{language.toUpperCase()}</span></button>)}
-              </div>
-              <span className="toolbar-dot" aria-hidden="true">·</span>
+              <div className="study-session-actions" role="group" aria-label="Session actions">
               <button type="button" aria-label="Refresh for latest version" onClick={() => void run(async () => {
                 if (session?.status === 'ACTIVE') await send('pause', session);
                 const url = new URL(window.location.href);
@@ -497,31 +484,55 @@ export default function App() {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1" /></svg>
                 <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Refresh for latest version</span>
               </button>
-              <span className="toolbar-dot" aria-hidden="true">·</span>
-              {deadline !== null && deadline !== undefined && <span className="timer" aria-label="Seconds remaining">{Math.max(0, Math.ceil((deadline - now) / 1000))}s</span>}
+              {deadline !== null && deadline !== undefined && <span className="timer" role="timer" aria-label="Seconds remaining">{Math.max(0, Math.ceil((deadline - now) / 1000))}s</span>}
               {session.paused && <button disabled={busy} onClick={() => studyAction('resume')}>Resume timer<span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Resume timer</span></button>}
               {document.fullscreenEnabled && <button aria-label="Toggle fullscreen" onClick={() => void run(async () => {
                 if (document.fullscreenElement) await document.exitFullscreen();
                 else await stage.current?.requestFullscreen();
               })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg><span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Toggle fullscreen</span></button>}
               <button disabled={busy} aria-label="Pause / Exit" onClick={exitStudy}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg><span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Pause / Exit</span></button>
+              </div>
             </div>
           </div>
+          </div>
+          <div className="study-deck-context" style={{ display: 'contents' }}>
+          {!session.applied && <p className="muted study-note">{activeCard.title}</p>}
           {studyClassification}
           {error && <button disabled={busy} onClick={() => void run(async () => {
             setSession(await api<Session>('study'));
             setNow(Date.now());
           })}>Reload session</button>}
-          <div className="study-deck-row">
-            <div style={{ minWidth: 0 }}>
-              <p className="muted study-note">{activeCard.title}</p>
-              <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>
-            </div>
+          {!session.applied && <div className="study-deck-row">
+            <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>
+          </div>}
+          </div>
+          <hr className="study-context-divider" aria-hidden="true" style={{ border: 0, borderTop: '1px solid var(--border)', margin: '.5rem 0', width: '100%' }} />
+          <div className="study-card-content" style={{ display: 'contents' }}>
+          <div className="study-card-actions">
+              {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit &&
+                <button type="button" className="danger study-delete" aria-label="Delete question" disabled={busy} onClick={() => {
+                  if (!window.confirm('Permanently delete this question and all its translations from the deck? This cannot be undone.')) return;
+                  void run(async () => {
+                    await api('card', { deck: activeCard.deck_id, id: activeCard.id, method: 'delete' });
+                    await reload();
+                    setNow(Date.now());
+                  });
+                }}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg>
+                  <span className="study-sidebar-tooltip" role="tooltip" aria-hidden="true">Delete question</span>
+                </button>}
+            <div className="study-card-toggles">
+            <label className="answer-toggle">
+              <input type="checkbox" role="switch" checked={session.answersOpen} disabled={busy || complete} onChange={event => studyAction('answersOpen', { answersOpen: event.target.checked })} />
+              <span className="answer-toggle-track" aria-hidden="true" />
+              <span>{session.language === 'bg' ? 'Автоматичен отговор' : 'Show answer'}</span>
+            </label>
             <label className="answer-toggle">
               <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
               <span className="answer-toggle-track" aria-hidden="true" />
               <span>Repeat</span>
             </label>
+            </div>
           </div>
           {!selectedLanguage.translation && <p role="alert">Primary language content is missing or incomplete. Edit this card before studying.</p>}
           <div className="study-question-row">
@@ -540,7 +551,7 @@ export default function App() {
           </div>
           {selectedLanguage.fallback && <p className="muted study-note" role="status">{session.language.toUpperCase()} unavailable — showing {selectedLanguage.language.toUpperCase()}</p>}
           <details className="answer-panel" open={answerVisible}>
-            <summary aria-disabled={busy || complete} onClick={event => { event.preventDefault(); if (!busy && !complete) toggleStudyAnswer(); }}>Answer <AskChatGpt question={selectedLanguage.translation?.question ?? ''} language={session.language} instructions={effectiveInstructions(home.decks.find(deck => deck.id === activeCard.deck_id) ?? {}, session.language)} /></summary>
+            <summary aria-controls="study-answer" aria-disabled={busy || complete} onClick={event => { event.preventDefault(); if (!busy && !complete) toggleStudyAnswer(); }}>Answer <AskChatGpt question={selectedLanguage.translation?.question ?? ''} language={session.language} instructions={effectiveInstructions(home.decks.find(deck => deck.id === activeCard.deck_id) ?? {}, session.language)} /></summary>
             <div id="study-answer" className="answer markdown" lang={selectedLanguage.language}>{selectedLanguage.translation && !selectedLanguage.translation.answer.trim() ? <span>—</span> : <MarkdownContent>{selectedLanguage.translation?.answer}</MarkdownContent>}
               {activeCard.classificationMetadata?.answerReferences?.length ? <details><summary>Answer references</summary>{activeCard.classificationMetadata.answerReferences.map((reference, index) => <p key={index}><a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title}</a></p>)}</details> : null}
             </div>
@@ -555,9 +566,11 @@ export default function App() {
             </div>
           </div>
           {complete && <button onClick={exitStudy}>Back to library</button>}
+          </div>
         </> : <>
-          {!complete && <h1>Session unavailable</h1>}
-          {studyClassification}
+          {!complete && <h1>{session?.applied && session.eligibleTotal === 0 ? 'No cards match the applied filters' : 'Session unavailable'}</h1>}
+          {complete && session?.applied && session.eligibleTotal === 0 && <p role="status">No cards match the applied filters.</p>}
+          <div className="study-deck-context" style={{ display: 'contents' }}>{studyClassification}</div>
           <button onClick={exitStudy}>Back to library</button>
         </>}
       </section>}
