@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-16 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-17 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -110,6 +110,9 @@ Prev                                       Next
 ## Stage 5 — Verification and release
 
 - [ ] **UX-17** — Update affected automated tests.
+  - Implementation: `c43a0509a023a1c6ed68016eaef99c7209189b0a`, `76798b50662f1f22b00a8948338eca41b69b2352`.
+  - Updated existing Playwright study and deletion assertions for new structural groups, divider, accessible filter name, distinct applied/remaining counters, Answer ARIA reference, card-scoped Delete/Repeat and navigation locator. Existing permission, confirmation, filter draft, conflict, restart and history assertions retained. Source readback passed; no production code changed.
+  - Pending test execution in UX-18/19; no claim of passing runtime tests or complete coverage of all visual states.
 - [ ] **UX-18** — Run unit and integration tests.
 - [ ] **UX-19** — Run Playwright tests.
 - [ ] **UX-20** — Visually verify desktop, mobile and TV.
