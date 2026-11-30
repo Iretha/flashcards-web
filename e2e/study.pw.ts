@@ -62,6 +62,10 @@ test('imports v5 in the browser and studies with keyboard, history, repeats and 
   await expect(stage.getByText('Implement a counter.', { exact: true })).toBeVisible();
   const answer = stage.locator('.answer-panel');
   await expect(stage.locator('.study-session-controls .study-toolbar')).toBeVisible();
+  await expect(stage.locator('.study-toolbar > [role=group]')).toHaveCount(3);
+  await expect(stage.locator('.study-toolbar > [role=group]').first()).toHaveAttribute('aria-label', 'Study language');
+  await expect(stage.locator('.study-toolbar > [role=group]').last()).toHaveAttribute('aria-label', 'Session actions');
+  await expect(stage.locator('.study-classification-header > :first-child')).toHaveAttribute('id', 'study-remaining-count');
   await expect(stage.locator('.study-deck-context .study-note')).toBeVisible();
   await expect(stage.locator('.study-context-divider')).toBeVisible();
   await expect(stage.locator('.study-card-content .study-card-actions').getByRole('switch', { name: 'Repeat' })).toBeVisible();
