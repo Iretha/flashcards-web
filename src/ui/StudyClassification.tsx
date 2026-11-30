@@ -102,8 +102,10 @@ export default function StudyClassification({ session, busy, apply, restart, dec
     }
   }}>
     <div className="study-classification-header">
-      <span id="study-remaining-count" className="study-remaining-badge" role="status">{session.remaining} remaining {session.historical && '· History'}</span>
-      {deckTitle && <p className="study-note study-deck-title">{deckTitle}</p>}
+      <div className="study-deck-info">
+        {deckTitle && <p className="study-note study-deck-title">{deckTitle}</p>}
+        <span id="study-remaining-count" className="study-remaining-text" role="status">{bg ? `Оставащи карти: ${session.remaining}` : `${session.remaining} cards remaining`}{session.historical && (bg ? ' · История' : ' · History')}</span>
+      </div>
       <button type="button" className="study-classification-trigger" aria-expanded={expanded} aria-controls="study-classification-panel" aria-label={bg ? 'Филтри и подредба' : 'Filters and sorting'} aria-describedby="study-filter-count study-remaining-count" onClick={() => setExpanded(value => !value)}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6" /></svg>
         <span>{bg ? 'Филтри' : 'Filters'} <span id="study-filter-count" role="status" aria-label={bg ? `${session.eligibleTotal} от ${session.scopeTotal} карти` : `${session.eligibleTotal} of ${session.scopeTotal} cards`}>({session.eligibleTotal}/{session.scopeTotal})</span></span>
