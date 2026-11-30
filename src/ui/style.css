@@ -439,6 +439,8 @@ fieldset { border: 1px solid var(--line); padding: .75rem; border-radius: .5rem;
 .study-classification-trigger > svg { flex-shrink: 0; }
 .study-classification-trigger > span { min-width: 0; }
 .study-classification > details[open] > .study-classification-trigger > .study-classification-chevron { transform: rotate(180deg); }
+.study-classification > details { width: 100%; min-width: 0; box-sizing: border-box; }
+.study-classification > details[open] > :is(.classification-settings, dl) { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin-inline: 0; }
 .classification-settings { min-width: 0; border: 0; padding: .5rem 0; }
 .classification-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
 .classification-filter fieldset { min-width: 0; max-height: 18rem; overflow: auto; padding: .5rem; overflow-wrap: anywhere; }
