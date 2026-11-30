@@ -296,7 +296,7 @@ export default function App() {
   const activeCard = session?.card;
   const complete = session?.status === 'COMPLETE';
   const studyClassification = session?.applied && <StudyClassification key={session.id}
-    session={{ ...session, applied: session.applied }} busy={busy}
+    session={{ ...session, applied: session.applied }} busy={busy} deckTitle={activeCard?.title}
     apply={(draft, applied) => void run(async () => {
       setSession(await configureStudy({ id: session.id, version: session.version, ...draft }));
       setNow(Date.now());
@@ -496,7 +496,7 @@ export default function App() {
           </div>
           </div>
           <div className="study-deck-context" style={{ display: 'contents' }}>
-          <p className="muted study-note">{activeCard.title}</p>
+          {!session.applied && <p className="muted study-note">{activeCard.title}</p>}
           {studyClassification}
           {error && <button disabled={busy} onClick={() => void run(async () => {
             setSession(await api<Session>('study'));
