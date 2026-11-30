@@ -452,8 +452,7 @@ export default function App() {
         style={{ '--answer-scale': answerSize / 100 } as CSSProperties}>
         {complete && <h1>Session complete</h1>}
         {activeCard && session ? <>
-          <div className="between">
-            <span>{session.remaining} remaining {session.historical && '· History'}</span>
+          <div className="between" style={{ justifyContent: 'flex-end' }}>
             <div className="study-toolbar" role="group" aria-label="Study controls">
               {home.decks.find(deck => deck.id === activeCard.deck_id)?.permissions.canEdit && <>
                 <button type="button" className="danger study-delete" aria-label="Delete question" disabled={busy} onClick={() => {
@@ -514,7 +513,10 @@ export default function App() {
             setNow(Date.now());
           })}>Reload session</button>}
           <div className="study-deck-row">
-            <p className="muted study-note">{activeCard.title}</p>
+            <div style={{ minWidth: 0 }}>
+              <p className="muted study-note">{activeCard.title}</p>
+              <span role="status" style={{ display: 'inline-block', marginTop: '.35rem', padding: '.25rem .65rem', borderRadius: '.5rem', background: 'var(--accent)', color: 'var(--accent-text)', fontWeight: 700 }}>{session.remaining} remaining {session.historical && '· History'}</span>
+            </div>
             <label className="answer-toggle">
               <input type="checkbox" role="switch" checked={session.repeat} disabled={busy || complete} onChange={() => studyAction('repeat')} />
               <span className="answer-toggle-track" aria-hidden="true" />
