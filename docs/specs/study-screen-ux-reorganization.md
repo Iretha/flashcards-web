@@ -1,6 +1,6 @@
 # Study Screen — UX Reorganization
 
-Status: In progress (0/23 fully accepted; UX-01 through UX-14 implementation committed)
+Status: In progress (0/23 fully accepted; UX-01 through UX-15 implementation committed)
 
 Branch: `feature/study-screen-ux-reorganization`
 
@@ -99,6 +99,9 @@ Prev                                       Next
   - Source readback confirms stable localized filter disclosure name, counts linked as descriptions and retained as polite status regions, named filter fieldset, timer role (no per-second live announcements), and Answer controls reference. Existing native tab order, labels, handlers and conditional controls retained; no positive tabindex added.
   - Pending browser tab traversal, accessibility tree and screen reader announcement checks, including nested AI provider links in Answer summary; no runtime accessibility acceptance yet.
 - [ ] **UX-15** — Verify English and Bulgarian layouts.
+  - Implementation: `b67ac83848609d232c214a3a3ed1536244b11ccd`.
+  - Static review of StudyClassification and classificationLabels in both languages identified longer labels (e.g. Начин на създаване, Всички начини на създаване, Artificial Intelligence). Adaptive filter grid uses auto-fit with 10rem preferred minimum; existing single-column mobile breakpoint retained. Filter labels and buttons can wrap. Source readback passed; App.tsx and StudyClassification.tsx unchanged. Existing mixed-language UI labels retained; this task is layout compatibility, not full UI translation.
+  - Pending build and rendered EN/BG layout checks on desktop/mobile/TV, including native select rendering and long labels; no runtime verification performed.
 - [ ] **UX-16** — Verify Active, Complete, History and empty filtered result states.
 
 ## Stage 5 — Verification and release
