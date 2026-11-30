@@ -161,3 +161,7 @@ Owner approved the reference-inspired neutral Airy palette with violet #8064c7 r
 ## Dark violet refinement
 
 Owner approved retaining navy background #101321, surface #181d30, raised surface #202741 and controls #252e48. Active buttons use #414963 with light text; headings 600 and controls/labels 500. Violet #b09ae8 is reserved for checkbox, toggle, progress and focus states; neutral logo/accent #bcc6df. Dark hover and inline-code colors harmonized with palette. Approved light theme unchanged. Browser/TV and accessibility acceptance pending.
+
+## Quiet delete affordance
+
+Owner approved neutral idle delete icon in both themes, red icon and subtle tinted background on hover/focus, and standard violet focus outline. Existing native window.confirm remains unchanged (browser-controlled buttons cannot be styled with application CSS). Permissions and deletion behavior unchanged. Visual acceptance pending.
